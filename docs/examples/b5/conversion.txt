@@ -1,0 +1,5 @@
+Север · Учебный журнал конвертации · Сборка 02
+LibreOffice Writer → PDF
+
+release/guide.docx  SHA-256  f8e5da848fdc6708a4fcfc414fc39320cdb29e1685efbb201e0219da0c75e351
+june/guide.pdf  SHA-256  c0b7cd3321e4dc4e0028c5c8a334b6b0d345be24b41f12fe8ed5796b74584d8a

@@ -1,0 +1,32 @@
+name: Пилот B6 в Docker Compose
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/b6-pilot]
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Собрать и запустить рабочую область
+        run: |
+          docker compose version
+          docker compose --profile pilot config --quiet
+          docker compose up --build -d --wait workspace
+          curl --fail http://127.0.0.1:8000/api/health
+      - name: Выпустить учебные документы и снимок
+        run: docker compose run --build --rm pilot prepare
+      - name: Пересоздать сервер и сверить результаты
+        run: |
+          docker compose up -d --force-recreate --wait workspace
+          docker compose run --rm pilot verify
+      - name: Журнал сервера при ошибке
+        if: failure()
+        run: docker compose logs workspace

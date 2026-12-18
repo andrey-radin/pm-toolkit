@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!src/pm_toolkit/*.py
+!src/pm_toolkit/prompts/*.txt
+!src/pm_toolkit/guide_builder/*.py
+!prototype/package*.json
+!prototype/tsconfig.json
+!prototype/build.mjs
+!prototype/index.html
+!prototype/src/**
+!scripts/b6/*.py

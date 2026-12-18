@@ -1,0 +1,10 @@
+[smoke]
+transport = "exec"
+timeout = 60
+
+[[step]]
+name = "single-product-tree"
+expectation = "EXP-SOURCES-001"
+command = ["python", "-c", "from pathlib import Path; assert not Path('tools').exists(); assert Path('src/pm_toolkit/guide_builder/workspace.py').is_file(); print('single-product-tree')"]
+expect_exit = 0
+expect_log = ["single-product-tree"]

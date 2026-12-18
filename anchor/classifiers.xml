@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<classifiers version="1">
+  <domains>
+    <item code="DOMAIN-WORKSPACE" name="workspace" title="Проекты и материалы" terms="project,source,revision" />
+    <item code="DOMAIN-MODEL-USAGE" name="model-usage" title="Учёт обращений к моделям" terms="attempt,usage,cost" />
+    <item code="DOMAIN-RESEARCH" name="research" title="Исследование" terms="hypotheses,architecture,roadmap" />
+    <item code="DOMAIN-IDENTITY" name="identity" title="Identity and access" terms="login,session,user,token" />
+  </domains>
+  <layers>
+    <item code="LAYER-APPLICATION" name="application" title="Прикладная логика" terms="application,workflow" />
+    <item code="LAYER-INTERFACE" name="interface" title="Внешние интерфейсы" terms="api,endpoint" />
+    <item code="LAYER-CONTRACT" name="contract" title="Контракты данных" terms="schema,validation" />
+    <item code="LAYER-INFRASTRUCTURE" name="infrastructure" title="Инфраструктура" terms="sqlite,storage" />
+    <item code="LAYER-TEST" name="test" title="Проверки" terms="test,coverage" />
+    <item code="LAYER-DOMAIN" name="domain" title="Domain layer" terms="entity,usecase,service" />
+    <item code="LAYER-UI" name="ui" title="User interface" terms="component,view,screen" />
+  </layers>
+</classifiers>

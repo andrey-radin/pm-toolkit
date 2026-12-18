@@ -1,0 +1,102 @@
+[
+    {
+        "panel":  "legacy",
+        "path":  "normalized/competitors/http-127-0-0-1-18321/127.0.0.1_18321-snapshot.md",
+        "sha256":  "1030d9dfb5b18770ba960871e6286611164e1b2cec251c7afe3e041e937afc0f"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "normalized/competitors/http-127-0-0-1-18321/127.0.0.1_18321-urls.txt",
+        "sha256":  "8c537229b533fc4b1be2699d9aa1a6f32497198beb6012fc6dd899ab80350518"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "normalized/competitors/http-127-0-0-1-18322/127.0.0.1_18322-snapshot.md",
+        "sha256":  "72a2af095d487ddfa8571bf7342f0db35c124f5f59f21ea397ae5c6b87e98aac"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "normalized/competitors/http-127-0-0-1-18322/127.0.0.1_18322-urls.txt",
+        "sha256":  "b7408fb5625e0ec2126d97493f883100a8bd083d2e007a088f98e8ca9936f6bf"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "normalized/competitors/http-127-0-0-1-18323/127.0.0.1_18323-snapshot.md",
+        "sha256":  "cc13ab88df3443811c951ab17f78ef71842a605ede2578673930963c22825d55"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "normalized/competitors/http-127-0-0-1-18323/127.0.0.1_18323-urls.txt",
+        "sha256":  "f066c0d3f635e3f5db87e3c612d8c33db8c85c44df8b1f12e0c64cfb14bd5a67"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "normalized/proposals.md",
+        "sha256":  "256ec19d3b6fb7d30d05004c34237dfd227846ca913507f46ae77cd8aa430b94"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "normalized/review.md",
+        "sha256":  "258e34672ca8f091829ec88017a986d569aa0b586a3c341167c5e0d390b288c0"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "raw/proposals.pdf",
+        "sha256":  "35ec1e7b199fc005e6a48236a583ac911ebfd210825349a4416b6a30be15e845"
+    },
+    {
+        "panel":  "legacy",
+        "path":  "raw/review.pdf",
+        "sha256":  "f628d1f6e22e69733df290031cf426058fded1a5a2640f67a13f678c94e5da06"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/127.0.0.1_18321-snapshot.md",
+        "sha256":  "1030d9dfb5b18770ba960871e6286611164e1b2cec251c7afe3e041e937afc0f"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/127.0.0.1_18321-urls.txt",
+        "sha256":  "8c537229b533fc4b1be2699d9aa1a6f32497198beb6012fc6dd899ab80350518"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/127.0.0.1_18322-snapshot.md",
+        "sha256":  "72a2af095d487ddfa8571bf7342f0db35c124f5f59f21ea397ae5c6b87e98aac"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/127.0.0.1_18322-urls.txt",
+        "sha256":  "b7408fb5625e0ec2126d97493f883100a8bd083d2e007a088f98e8ca9936f6bf"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/127.0.0.1_18323-snapshot.md",
+        "sha256":  "cc13ab88df3443811c951ab17f78ef71842a605ede2578673930963c22825d55"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/127.0.0.1_18323-urls.txt",
+        "sha256":  "f066c0d3f635e3f5db87e3c612d8c33db8c85c44df8b1f12e0c64cfb14bd5a67"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/proposals.md",
+        "sha256":  "256ec19d3b6fb7d30d05004c34237dfd227846ca913507f46ae77cd8aa430b94"
+    },
+    {
+        "panel":  "web",
+        "path":  "normalized/review.md",
+        "sha256":  "258e34672ca8f091829ec88017a986d569aa0b586a3c341167c5e0d390b288c0"
+    },
+    {
+        "panel":  "web",
+        "path":  "raw/proposals.pdf",
+        "sha256":  "35ec1e7b199fc005e6a48236a583ac911ebfd210825349a4416b6a30be15e845"
+    },
+    {
+        "panel":  "web",
+        "path":  "raw/review.pdf",
+        "sha256":  "f628d1f6e22e69733df290031cf426058fded1a5a2640f67a13f678c94e5da06"
+    }
+]

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пошаговый пример первой сметы · PM Toolkit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193630;background:#f4f5f1;font:16px/1.55 system-ui,sans-serif}main,header div{width:min(860px,92%);margin:auto}header{background:#133631;color:white;padding:16px 0}header div,footer,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header b:before{content:'◩';color:#bcf285;margin-right:8px}header span{color:#cfdfd9;font-size:14px}main{padding:32px 0}ol{display:flex;list-style:none;padding:0;gap:8px;font-size:14px;color:#516460}li{flex:1;border-top:4px solid #cad8d1;padding-top:9px}li[aria-current]{color:#12624e;font-weight:700;border-color:currentColor}h1{font-size:clamp(27px,4vw,38px);line-height:1.2;letter-spacing:-.035em;margin:32px 0 12px}h1:focus{outline:none}h2{font-size:20px;margin:6px 0 14px}article{padding:clamp(16px,3vw,28px);background:white;border:1px solid #dce2dc;border-radius:14px;margin:22px 0}blockquote{margin:14px 0;border-left:3px solid #91b8a6;padding-left:16px;font-size:18px}small,footer{color:#50635f;font-size:14px}footer{margin:32px 0}button,input{font:inherit;color:inherit;border:1px solid #bccdc5;border-radius:8px;background:white;padding:10px 14px}button{font-weight:600;cursor:pointer}button:hover{background:#e4eee8}button.primary{background:#12624e;color:white;margin-left:auto}button.primary:hover{background:#0a4839}button:disabled{opacity:.55;cursor:default}input{padding:6px;width:80px;text-align:right}a{color:#12624e}:focus-visible{outline:3px solid #bc581b;outline-offset:3px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px 4px;border-bottom:1px solid #dce2dc;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:600}td small{display:block}tfoot{font-weight:700}output,.summary{display:block;padding:16px;background:#e3efe6;border-radius:8px;margin-top:16px;font-weight:600}summary{cursor:pointer;color:#12624e}p{margin:10px 0}textarea{font:inherit;width:100%;border:1px solid #bccdc5;border-radius:8px;padding:12px;resize:vertical}
+@media(max-width:520px){main{padding:12px 0}ol,table,td small{font-size:13px}th,td{padding:10px 2px}input{width:60px;font-size:16px}.actions button{width:100%}.actions{flex-direction:column-reverse}article{padding:12px}blockquote{font-size:16px}header div{gap:4px}}
+</style>
+<header><div><b>PM Toolkit</b><span>Учебный проект · Магазин «Маяк»</span></div></header>
+<main>
+<ol aria-label="Порядок работы"><li aria-current="step">1. Письмо</li><li>2. Смета</li><li>3. Сверка</li><li>4. Ответ</li></ol>
+<section>
+<h1 tabindex="-1">Сколько будет стоить поиск по артикулу?</h1>
+<p>Вы менеджер веб-студии. Клиент просит назвать примерную стоимость до подготовки ТЗ. В конце у вас будет черновик ответа с суммой и составом работ.</p>
+<article><small>Входящие · Анна, магазин «Маяк»</small>
+<h2>Поиск в каталоге</h2>
+<blockquote>Добрый день! Покупатели звонят нам с артикулом из прайса. Хотим, чтобы они могли ввести его в поиск на сайте и сразу найти товар. Подскажите, сколько это будет стоить?</blockquote></article>
+<p>Для первой оценки возьмём три работы из учебного примера. Их можно обсудить с командой до ответа клиенту.</p>
+</section>
+<section hidden>
+<h1 tabindex="-1">Ваша первая смета</h1>
+<p>Оцените работы в часах, как в Excel. Для примера мы уже заполнили таблицу. Можно изменить цифры или оставить их как есть.</p>
+<article>
+<table><thead><tr><th>Работа</th><th>Часы</th><th>Сумма</th></tr></thead><tbody>
+<tr><td><label for="design">Дизайн</label><small>Подсказка в поле поиска</small></td><td><input type="number" min="0" step="0.5" required id="design" value="4"></td><td id="dSum"></td></tr>
+<tr><td><label for="dev">Разработка</label><small>Поиск товара по артикулу</small></td><td><input type="number" min="0" step="0.5" required id="dev" value="12"></td><td id="rSum"></td></tr>
+<tr><td>Управление<small>20% разработки с округлением вверх до получаса</small></td><td id="management"></td><td id="mSum"></td></tr>
+</tbody></table><output id="total" aria-live="polite"></output>
+<small>Учебная ставка 1 000 ₽/ч без НДС. Тестирование включено в разработку.</small></article>
+<p>Дальше вы увидите пример ответов дизайнера и разработчика. Команда реальных сообщений не получит.</p>
+</section>
+<section hidden>
+<h1 tabindex="-1">Что изменила команда?</h1>
+<p>Дизайнер подтвердил ваши часы. Разработчик изучил прайс и дал свою оценку.</p>
+<article><small>Ответ разработчика · Учебный пример</small><blockquote>Нужно находить товар и по «АБ-123», и по «АБ123». С учётом проверки обоих вариантов мне нужно 16 часов.</blockquote>
+<table><thead><tr><th>Работа</th><th>Вы</th><th>Команда</th></tr></thead><tbody id="comparison"></tbody></table>
+<div class="summary" id="difference"></div></article>
+<p>В черновик ответа попадёт оценка команды. Вернитесь к смете, если хотите пересмотреть свои часы.</p>
+</section>
+<section hidden>
+<h1 tabindex="-1">Черновик письма клиенту</h1>
+<p>Проверьте текст и поправьте его при необходимости. Письмо остаётся в браузере.</p>
+<article><label for="reply"><b>Анне из магазина «Маяк»</b></label><p><textarea id="reply" rows="9"></textarea></p>
+<button id="copy">Скопировать текст</button> <span role="status" id="status"></span></article>
+<p>Это предварительная оценка. Согласование цены с клиентом ещё впереди.</p>
+</section>
+<div class="actions"><button id="back" hidden>← Назад</button><button class="primary" id="next">Составить смету →</button></div>
+<footer>Пример сбрасывается при перезагрузке. <a href="../prototype/dist/index.html">Открыть доску проекта</a> · <a href="support-example.html">Другой пример · Поддержка сайта</a></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const next = get('next'), back = get('back'), reply = get('reply');
+const number = n => n.toLocaleString('ru-RU');
+const price = hours => number(hours * 1000) + ' ₽';
+const hours = n => number(n) + ' ч';
+const manage = n => Math.ceil(n * 2 / 5) / 2;
+const labels = ['Составить смету →','Посмотреть ответы команды →','Подготовить ответ клиенту →'];
+let step = 0;
+const drafts = new Map();
+function calculate() {
+  const design = get('design').valueAsNumber, dev = get('dev').valueAsNumber;
+  const valid = [...document.querySelectorAll('input')].every(input => input.validity.valid);
+  next.disabled = step === 1 && !valid;
+  const management = manage(dev);
+  const total = design + dev + management;
+  get('dSum').textContent = valid ? price(design) : '—';
+  get('rSum').textContent = valid ? price(dev) : '—';
+  get('management').textContent = valid ? number(management) : '—';
+  get('mSum').textContent = valid ? price(management) : '—';
+  get('total').textContent = valid ? `Итого ${hours(total)} · ${price(total)}` : 'Введите часы от нуля с шагом 0,5.';
+  if (!valid) return;
+  const team = design + 16 + manage(16);
+  const rows = [['Дизайн',design,design],['Разработка',dev,16],['Управление',management,manage(16)],['Всего',total,team]];
+  get('comparison').innerHTML = rows.map(([name,a,b]) => `<tr><td>${name}</td><td>${hours(a)}</td><td>${hours(b)}</td></tr>`).join('');
+  const diff = team - total;
+  get('difference').textContent = diff ? `Было ${price(total)}, стало ${price(team)}. На ${hours(Math.abs(diff))} ${diff > 0 ? 'больше' : 'меньше'} с учётом управления.` : `Оценки совпали. Итого ${price(team)}.`;
+  if (step === 3) {
+    reply.value = drafts.get(team) ?? `Анна, добрый день!\n\nПредварительно оцениваем доработку в ${price(team)} без НДС. В стоимость входят подсказка в поле поиска, поиск по артикулу с дефисом и без него, проверка обоих вариантов и управление работой.\n\nПришлите, пожалуйста, несколько артикулов из прайса. Проверим, есть ли другие варианты написания, и уточним оценку.`;
+    reply.oninput = () => { drafts.set(team,reply.value); get('status').textContent = ''; };
+  }
+}
+function show(index) {
+  step = index;
+  document.querySelectorAll('section').forEach((panel,i) => panel.hidden = i !== step);
+  document.querySelectorAll('li').forEach((item,i) => i === step ? item.setAttribute('aria-current','step') : item.removeAttribute('aria-current'));
+  back.hidden = !step;
+  next.hidden = step === 3;
+  next.textContent = labels[step] || '';
+  get('status').textContent = '';
+  calculate();
+  document.querySelector('section:not([hidden]) h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('input').forEach(input => input.oninput = calculate);
+next.onclick = () => show(step + 1);
+back.onclick = () => show(step - 1);
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(reply.value);
+    get('status').textContent = 'Текст скопирован.';
+  } catch {
+    reply.select();
+    get('status').textContent = 'Текст выделен. Скопируйте его через меню браузера.';
+  }
+};
+</script>
+</html>

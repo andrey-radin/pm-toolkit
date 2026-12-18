@@ -1,0 +1,9 @@
+/.venv/
+/.data/
+/.coverage
+/.pytest_cache/
+__pycache__/
+/.anchor7/
+/anchor/graph.json
+/anchor/regression.json
+/anchor/review_final.json

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поиск по каталогу · PM Toolkit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#192e2b;font:16px/1.55 system-ui,sans-serif}
+header{background:#133631;color:white}header div,main{width:min(1080px,92%);margin:auto}header div,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{padding:16px 0}header b{font-size:19px}header b:before{content:'◩';margin-right:10px;color:#bcf285}header span{color:#c9dcd6;font-size:14px}
+main{padding:36px 0}h1{font-size:clamp(27px,4vw,42px);line-height:1.18;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:21px;line-height:1.3;margin:0 0 12px}p{margin:10px 0 18px}small,.muted,summary{color:#50635f;font-size:14px}small{display:block}summary{cursor:pointer;padding:12px 0}nav{justify-content:start;border-bottom:1px solid #cdd6d0;margin:20px 0;gap:4px}button,input,select{font:inherit;border:1px solid #bfcdc6;border-radius:8px;padding:10px 14px;max-width:100%;background:white;color:inherit}button{cursor:pointer;font-weight:600}button:hover{background:#e2efe7}button.primary{background:#12624e;color:white;border-color:#12624e}button.primary:hover{background:#0a4839}button:disabled{background:#e6ede8;color:#445955;border-color:#e6ede8;cursor:default}nav button{background:transparent;border:none;border-radius:0;border-bottom:3px solid transparent;padding:12px}nav [aria-pressed=true]{border-color:#12624e;color:#12624e}:focus-visible{outline:3px solid #ce731b;outline-offset:3px}
+article,aside{background:white;border:1px solid #dce2dc;border-radius:15px;padding:clamp(16px,3vw,30px);min-width:0}.layout{display:grid;grid-template-columns:1.85fr 1fr;gap:18px;align-items:start}aside{background:#e2eee5;border-color:transparent}aside strong{font-size:36px;letter-spacing:-.04em}aside button{width:100%;margin-top:12px}.line{border-top:1px solid #dfe5e0;padding:15px 0}.line b{font-variant-numeric:tabular-nums}input{width:90px;padding:7px 10px}select{width:100%;margin-top:7px}.note{padding:13px 16px;background:#fff3d7;color:#714318;border-radius:8px}footer{margin-top:22px}footer button{background:transparent;font-size:14px}label{font-weight:600}section[hidden]{display:none}output{font-weight:700}ol{padding-left:20px}li{margin-bottom:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav button{font-size:14px;padding:10px 6px}main{padding-top:24px}.line{gap:6px}header div{gap:4px}input{width:80px}}
+</style>
+<header><div><b>PM Toolkit</b><span>Студия «Маяк»　/　Поддержка сайта</span></div></header>
+<main>
+<a href="prototype.html">← К примеру первой сметы</a>
+<small>Отдельный пример поддержки · Доработка № 14</small>
+<h1>Поиск по каталогу</h1>
+<div>«Добавьте поиск по артикулу в форме редактирования товара»</div>
+<details><summary>Письмо клиента от 12 декабря · Сверить с договором</summary>В приложении № 2, п. 4 согласован поиск по названию. Поиск по артикулу упомянут в протоколе встречи. Нужно проверить, вошёл ли протокол в соглашение.</details>
+<nav aria-label="Разделы доработки">
+<button aria-pressed="true">Оценка</button><button aria-pressed="false">Документы</button><button aria-pressed="false">История</button>
+</nav>
+<section class="layout">
+<article>
+<h2>Ответ разработчика</h2>
+<p class="muted">Нужно обработать артикулы с пробелами и дефисами. Разработчик предложил 16 часов вместо 12.</p>
+<div class="line"><span>Дизайн <small>Дизайнер подтвердил</small></span><b>4 ч</b></div>
+<div class="line"><label for="hours">Разработка <small>Было 12 ч</small></label><span><input id="hours" type="number" min="0" step="0.5" required value="16"> ч</span></div>
+<div class="line"><span>Управление <small>20% разработки, вверх до 0,5 ч</small></span><b id="management"></b></div>
+<div class="line"><label for="scope">Как учесть изменение?</label><select id="scope"><option>Уточнить договорённости</option><option>Уже обещано — учесть внутри</option><option>Дополнительная работа — подготовить КП</option></select></div>
+</article>
+<aside><h2>Новая оценка</h2><small>Согласовано 18,5 ч</small>
+<div aria-live="polite"><strong id="total"></strong> <output id="delta"></output><p id="effect"></p></div>
+<button class="primary" id="save">Сохранить черновик</button>
+<button id="next">К документам →</button>
+<p role="status" id="notice"></p></aside>
+</section>
+<section class="layout" hidden>
+<article><h2>Что нужно перепроверить</h2>
+<details open><summary>ТЗ · FR-014 · Поиск товара</summary>Сейчас указан поиск по названию. Уточнить, как сравниваются артикулы с пробелами и дефисами.</details>
+<details><summary>Проектное решение · Индекс каталога</summary>Сверить обработку артикула в коде и на стенде. Уточнить, понадобится ли переиндексация.</details>
+<details open><summary>Руководство редактора · § 3.2</summary>В форме товара введите артикул в поле поиска. Проверьте, что в результате виден нужный товар. Для главы нужен снимок открытой формы.</details>
+</article>
+<aside><h2>Проверка снимка</h2><small>Учебная проверка · роль редактора</small>
+<label for="screen">Что открыто на стенде?</label>
+<select id="screen"><option>Версия неизвестна</option><option>v2.4 · Список товаров</option><option>v2.4 · Форма с полем поиска</option></select>
+<p id="reason" class="note" role="status"></p><button id="shot" class="primary">Добавить снимок в черновик</button><button id="back">← К оценке</button></aside>
+</section>
+<section hidden><article><h2>История доработки</h2><ol id="events"><li>Разработчик предложил 16 ч. Изменение договора пока не подтверждено.</li><li>Согласовано 18,5 ч на поиск по названию. Приложение № 2, п. 4.</li></ol></article></section>
+<footer><small>Учебный пример · Изменения доступны до перезагрузки</small><button id="reset">Начать заново</button></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('nav button')];
+function show(index) {
+  tabs.forEach((button,i) => button.setAttribute('aria-pressed',i === index));
+  document.querySelectorAll('section').forEach((panel,i) => panel.hidden = i !== index);
+  tabs[index].focus();
+  tabs[index].scrollIntoView({block:'nearest'});
+}
+tabs.forEach((tab,i) => tab.onclick = () => show(i));
+byId('next').onclick = () => show(1);
+byId('back').onclick = () => show(0);
+byId('reset').onclick = () => location.reload();
+function record(text) {
+  const event = document.createElement('li');
+  event.textContent = text;
+  byId('events').prepend(event);
+}
+const hours = byId('hours'), scope = byId('scope'), save = byId('save');
+const format = value => value.toLocaleString('ru-RU') + ' ч';
+let lastDraft = '', revision = 0;
+const draftKey = () => `${hours.valueAsNumber}/${scope.selectedIndex}`;
+function calculate() {
+  const valid = hours.validity.valid;
+  const management = Math.ceil(hours.valueAsNumber * 2 / 5) / 2;
+  const total = 4 + hours.valueAsNumber + management;
+  const difference = total - 18.5;
+  byId('management').textContent = valid ? format(management) : '—';
+  byId('total').textContent = valid ? format(total) : '—';
+  byId('delta').textContent = valid ? (difference > 0 ? '+' : '') + format(difference) : '';
+  byId('effect').textContent = valid ? [
+    'Проверьте статус протокола перед отправкой предложения.',
+    'Разницу учтём внутри команды. Цена для клиента сохранится.',
+    'Вынесем разницу на обсуждение. Согласованный план пока прежний.'
+  ][scope.selectedIndex] : 'Введите неотрицательное число часов с шагом 0,5.';
+  byId('notice').textContent = lastDraft === draftKey() ? `Черновик № ${revision} сохранён в истории.` : '';
+  save.disabled = !valid || lastDraft === draftKey();
+}
+hours.oninput = scope.onchange = calculate;
+save.onclick = () => {
+  lastDraft = draftKey();
+  record(`Черновик № ${++revision} · Разработка ${format(hours.valueAsNumber)}, всего ${byId('total').textContent}. ${scope.value}. Согласовано 18,5 ч.`);
+  calculate();
+};
+const screenState = byId('screen'), shot = byId('shot');
+let added = false;
+function checkScreen() {
+  shot.disabled = added || screenState.selectedIndex !== 2;
+  byId('reason').textContent = [
+    'Подтвердите версию стенда. Прежний снимок сохранён.',
+    'Открыт список вместо формы. Прежний снимок сохранён.',
+    added ? 'Снимок добавлен в учебный черновик. Прошлый выпуск сохранён.' : 'Форма и версия совпадают. Можно обновить черновик.'
+  ][screenState.selectedIndex];
+}
+screenState.onchange = checkScreen;
+shot.onclick = () => {
+  added = true;
+  record('Руководство § 3.2 · В учебный черновик добавлен снимок формы v2.4.');
+  checkScreen();
+};
+calculate();
+checkScreen();
+</script>
+</html>

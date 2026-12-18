@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Expectations registry. A proved expectation is a promise of a log proof. -->
+<expectations version="1">
+  <expectation id="EXP-CLOSEOUT-001" requirement="REQ-CLOSEOUT-001" kind="manual">
+    <statement>Зафиксированы изменённые сценарии и результаты целевых проверок смет, Discovery, выпуска руководств, импорта PDF и исполнителя моделей. Регрессия и строгая проверка выполнены на объединённом дереве. Для внешних замеров явно перечислены отсутствующие входы; отказ от OpenDesign отражён в актуальном состоянии проекта.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-UX-SIMPLE-001" requirement="REQ-UX-SIMPLE-001" kind="manual">
+    <statement>В браузере на 1440, 768 и 375 px проверены пять основных разделов и доступ ко всем прежним экранам, создание проекта из письма без сайта, обзор, переход к смете, ввод часов, раскрытие параметров, сохранение редакции и доступное скачивание КП и XLSX. Итог и сохранение видны при прокрутке, работы на телефоне не требуют горизонтального просмотра; повторное открытие сохраняет данные и расчёт.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-H34-001" requirement="REQ-H34-001" kind="manual">
+    <statement>Проверены оба пути загрузки, сохранность оригинала, текста и строк таблицы после открытия проекта. Скрипты HTML не попадают в материал. Неизвлечённый текст виден как проблема.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-H34-002" requirement="REQ-H34-002" kind="manual">
+    <statement>На учебных DOCX и HTML проверены абзацы, таблицы и встроенный JSON, а также предупреждение при поломке. Удалённый текст ревизий не попадает в материал, встроенные изображения не раздувают текст. Предупреждения показывают, что сверить с оригиналом.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-H35-001" requirement="REQ-H35-001" kind="manual">
+    <statement>На учебных PDF проверены номера страниц, контрольные значения, строки таблицы, результат OCR и явные предупреждения при пропуске или отказе. Качество на клиентских данных оценивается отдельно.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-A7-001" requirement="REQ-A7-001" kind="manual">
+    <statement>Зафиксированы пять спорных и пять контрольных случаев с основаниями. Для каждой редакции проверено наличие заключения и совпадение контекста. Пропущенный запуск и неизвестная стоимость не учитываются как нулевые показатели. Вердикт о пользе следует из парных наблюдений.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-C3-001" requirement="REQ-C3-001" kind="manual">
+    <statement>Для обеих панелей записаны пути, статусы, доступность просмотра и результат постановки P3X в очередь. Содержимое проверено отдельно от путей, время автоматизации отделено от времени пользователя. При расхождениях сохранён доступ к прежним операциям.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-TRACKER-001" requirement="REQ-TRACKER-001" kind="manual">
+    <statement>После повторного открытия постановка сохраняет роль, редакцию и номер. При плане 80 ч повторный ввод 100 ч даёт +20 ч и +25%. Уточнение заменяет факт, две задачи суммируются. Неизвестный остаток оставляет прогноз пустым, ноль учитывается. Дубли номеров и ссылки на несогласованную смету отклоняются.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-B6-PILOT-001" requirement="REQ-COMPOSE-001" kind="manual">
+    <statement>На локальном стенде учебный проект после переноса сохраняет четыре файла с совпадающими SHA-256 и смету с источником «Бриф» и итогом 37 500 ₽. В интерфейсе открывается уточнённое ТЗ, в истории сохраняются обе редакции ТЗ. Проверка отклоняет потерю редакции, пустое оглавление и повреждённое вложение.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-COMPOSE-001" requirement="REQ-COMPOSE-001" kind="planned">
+    <statement>На чистых Windows и Linux с Docker Compose доступны интерфейс и API на одном локальном порту. После пересоздания сохраняются идентификатор проекта, источник сметы и байты четырёх файлов. Пустое оглавление, потеря файла или неверная сумма прерывают проверку.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-SOURCES-001" requirement="REQ-SOURCES-001" kind="manual">
+    <statement>В репозитории pm-toolkit нет встроенных каталогов legacy-сервисов tools и подмодулей; сборщик руководств находится в приложении, исследовательские примеры — в docs/examples, точные версии исходников аудита в публикуемый срез не входят.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-PROJECT-001" requirement="REQ-PROJECT-001" kind="planned">
+    <statement>За один сеанс менеджер проходит от проекта через ТЗ и смету до инструкции по готовому приложению и повторно открывает все результаты в истории проекта.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-FOUNDATION-001" requirement="REQ-FOUNDATION-001" kind="proved">
+    <statement>Можно создать проект без сайта и два проекта с одинаковым доменом; их материалы не смешиваются. Две встречи в один день сохраняют отдельные время, заголовок и текст. Оригинал вложения скачивается с совпадающим SHA-256. После перезапуска хранилища сохраняется последняя редакция, а выбранная старая редакция восстанавливается как новая запись истории.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-MODEL-LOG-001" requirement="REQ-MODEL-LOG-001" kind="proved">
+    <statement>До вызова исполнителя создаётся запись попытки с project_id, временем начала и версией задания. Успешное и ошибочное завершение сохраняют результат и длительность; неизвестная цена остаётся явно неполной. Проверка выполняется через подменный исполнитель без внешнего запроса.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-METRICS-001" requirement="REQ-METRICS-001" kind="planned">
+    <statement>По журналу обращений к модели воспроизводятся задержка каждого запроса и сумма затрат проекта. Видна использованная версия задания.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-ESTIMATE-001" requirement="REQ-ESTIMATE-001" kind="planned">
+    <statement>Менеджер составляет предварительную смету без полного ТЗ и отдельно проверяет предоставленное ТЗ. При изменении часов одним исполнителем видны его поправка и исходная версия. Для согласованных 80 ч и факта 100 ч показано +20 ч и +25%. Повторный ввод того же итога по задаче не удваивает расход. Согласованная цена сохраняется.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DOCUMENTS-001" requirement="REQ-DOCUMENTS-001" kind="planned">
+    <statement>Для изменённой функции видны исходная версия, основание, затронутые разделы и кандидаты на пересъёмку. Снимок списка вместо формы отклонён. Без подтверждения версии стенда актуальность экрана остаётся неизвестной. Предыдущий выпуск доступен. При отсутствии договорного требования к инструкции её отсутствие не мешает передаче, внутренние материалы в выдачу не попадают.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-ARCH-001" requirement="REQ-ARCH-001" kind="manual">
+    <statement>В docs/architecture.md сопоставлены варианты A, B и C по сценариям менеджера, компонентам, данным, интеграциям, сложности сопровождения и последствиям для одного разработчика. Рекомендация обозначена как предложение. В docs/adr/ есть нумерованные ADR и индекс; статусы не выдают решение заказчика за принятое.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-UX-001" requirement="REQ-UX-001" kind="manual">
+    <statement>В макете изменение разработки с 12 до 16 ч даёт +5 ч с управлением. Видны исходные часы и согласованный план. Из той же доработки доступны затронутые документы и причина остановки при несовпадении экрана. В плане учтены все 35 гипотез.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-INTRO-001" requirement="REQ-UX-001" kind="manual">
+    <statement>Макет открывается на письме. Менеджер видит, как запрос превращается в строки первой сметы, может поправить часы и сравнить итог с ответом команды до решения о цене. Пример поддержки доступен отдельно.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-VIEWS-001" requirement="REQ-VIEWS-001" kind="manual">
+    <statement>Три представления открываются локально. Одна смета доступна из всех трёх. После сохранения и переключения экранов сохраняются проект и часы. Новые проекты разделены.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-WORKSPACE-001" requirement="REQ-WORKSPACE-001" kind="manual">
+    <statement>В макете видны девять этапов. Можно создать проект с сайтом, конкурентами и файлами, ответить на вопрос, пересобрать смету с сохранением версий, проверить изменения глав и выборочную съёмку в учебном режиме.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-PACKAGE-001" requirement="REQ-FOUNDATION-001" kind="proved">
+    <statement>При загрузке пакета регистрируется workspace.loaded.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-CREATE-001" requirement="REQ-FOUNDATION-001" kind="proved">
+    <statement>Созданный проект доступен по идентификатору из события workspace.created.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-RESTORE-001" requirement="REQ-FOUNDATION-001" kind="proved">
+    <statement>При восстановлении первой редакции API создаёт четвёртую и сообщает номер исходной редакции.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-TIMESTAMP-001" requirement="REQ-FOUNDATION-001" kind="proved">
+    <statement>Ошибочное время встречи отклоняется с кодом 422, состав проекта не меняется.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-ATTEMPT-001" requirement="REQ-MODEL-LOG-001" kind="proved">
+    <statement>Идентификатор начатой попытки совпадает с записью в хранилище.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-CALL-001" requirement="REQ-MODEL-LOG-001" kind="proved">
+    <statement>Вызов исполнителя связан с той же попыткой, которая сохранена до вызова.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-PROMPT-001" requirement="REQ-MODEL-LOG-001" kind="proved">
+    <statement>API принимает запрос начала попытки с версией задания и сохраняет её.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-CI-001" requirement="REQ-CI-001" kind="manual">
+    <statement>Рецензент сверяет workflow tests.yml с Python 3.12 и Node.js 22, запуск серверных и фронтенд-тестов через scripts/run_tests.py и вывод регрессии в журнале. Отдельная ANCHOR7-аттестация для публичной разработки не требуется.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-OFFER-001" requirement="REQ-OFFER-001" kind="proved">
+    <statement>После согласования редакции проекта добавление новой сметы сохраняет первую сумму. Замена или удаление сохранённой редакции отклоняется.</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-OFFER-UI-001" requirement="REQ-OFFER-001" kind="manual">
+    <statement>После перестановки строк видны прежние источники и ответы. До сверки старый ответ не меняет итог. Видны пропуск тестирования и повтор 404. Экран, XLSX и черновик КП показывают одинаковые часы, срок и цену выбранной редакции. Работа 0,1 ч оплачивается как 0,25 ч, нулевая остаётся бесплатной. При 20 и 10 ч в неделю на проект две независимые работы 40 и 20 ч занимают 10 рабочих дней, одна работа 60 ч занимает 15 дней. После первого макета в день 1 по умолчанию дни 2–6 отведены на согласование, в день 7 начинаются дизайн остальных страниц и вёрстка первой. Следующие макеты передаются по готовности. Настройки ожидания влияют на сроки без изменения стоимости. Каждая страница передаётся в разработку после своего макета. Изменение команды сохраняет сроки прежних редакций. Без данных о доступности срок не обещан.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-RESERVE-001" requirement="REQ-OFFER-001" kind="manual">
+    <statement>Из 20 ч разработки при резерве по умолчанию 10% исполнитель получает 18 ч на первую сдачу. Две итерации по 1 ч входят в те же 20 ч. Изменение резерва сохраняет цену и срок, предыдущую редакцию и её лимит. Клиент видит две включённые итерации без внутренней разбивки.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-OFFER-VAT-001" requirement="REQ-OFFER-VAT-001" kind="manual">
+    <statement>В смете проекта с работами ставка НДС по умолчанию 5%. При 5% сумма с НДС равна сумме без НДС × 1,05. Ставка 20% пересчитывает НДС и сумму с НДС, при 0% сумма с НДС равна сумме без НДС. Ставка сохраняется после перезагрузки. XLSX и черновик КП содержат НДС и сумму с НДС при прежних колонках и неизменной сумме без НДС.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-SPEC-QUESTIONS-001" requirement="REQ-SPEC-QUESTIONS-001" kind="manual">
+    <statement>На девяти открытых вопросах пилота сверка с разделом 29 показывает только Q-23. Ссылка в другом разделе и Q-230 не скрывают пропуск. Закрытые вопросы не требуются. После вставки остальные разделы и ручные правки сохранены, повторная вставка не предлагается. Экспорт показывает ту же сверку.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-SCOPE-001" requirement="REQ-SCOPE-001" kind="manual">
+    <statement>При выборе согласованной редакции видны работа без пункта, пункт без работы и разница суммы с текущей сметой. При изменении текста видно прежнее содержание до повторной сверки. Перестановка пунктов с номерами сохраняет связи. Решения разделены по редакциям, сохраняются после перезагрузки и не меняют согласованную цену. Черновик не служит основанием.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-CHOICE-001" requirement="REQ-CHOICE-001" kind="manual">
+    <statement>Для Q-1 до ответа видна только рекомендация B. Пустое основание исключает фиксацию. После перезагрузки видны рекомендация B, выбор A, ответ, основание, пункт ТЗ и работа редакции. Изменение ответа требует проверки, повторный выбор сохраняет историю и цену.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-CODE-EVIDENCE-001" requirement="REQ-CODE-EVIDENCE-001" kind="manual">
+    <statement>Два снимка привязаны к разным ссылкам версий, файлам и диапазонам. По FR-1 снимок до изменения помечен «Не найдено», после — «Подтверждено кодом». Непроверенное исполнение не объявляется фактом. Обе записи сохраняются после перезагрузки независимо от рекомендации и выбора клиента. В Markdown видны извлечённые строки, SHA-256, отметки прежних версий и изменённых требований. Сервер отклоняет неверную сумму.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-PAGES-001" requirement="REQ-PAGES-001" kind="manual">
+    <statement>Две страницы клиента и две страницы конкурентов доступны повторно по полным адресам с теми же фрагментами и SHA-256 без внешних запросов. Разные страницы одного файла различимы. Новая редакция не меняет основание сохранённой сметы. Пустой текст и неверный диапазон отклоняются.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-ACCEPTANCE-001" requirement="REQ-ACCEPTANCE-001" kind="manual">
+    <statement>Двадцать требований покрывают все 24 исходных критерия ровно по разу. Неоднозначность FR-036 остаётся на уточнение. Сценарии сохраняются после перезагрузки и проверяются на допустимое состояние. Повторный номер критерия блокирует тестирование.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-HANDOFF-001" requirement="REQ-HANDOFF-001" kind="manual">
+    <statement>После перезагрузки для FR-1 в Markdown есть рекомендация B, выбор A, ответ, основание, ссылка на материал проекта и проверка кода. Нельзя привязать чужой материал. Без материала, кода или при смене ответа видны пробелы и необходимость проверки. Без кода можно выгрузить описание требований.</statement>
+    <evidence kind="external" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-STORE-RESTORE-001" requirement="REQ-STORE-RESTORE-001" kind="manual">
+    <statement>Восстановление первой редакции возвращает её название, но сохраняет источник, вопрос, карточку решения с более длинной историей, свидетельство по коду, проверку приёмки, сверку объёма и согласованную смету, добавленные в следующих редакциях. Повторный источник не дублируется, объединённое состояние проходит проверку контракта.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-PATH-SCOPE-001" requirement="REQ-PATH-SCOPE-001" kind="manual">
+    <statement>Идентификаторы вида ..\..\каталог, абсолютный путь и C:\каталог отклоняются как отсутствующий проект до создания каталогов. Существующий 32-значный id без проекта тоже не создаёт каталог. API отвечает 404 на закодированный обратный слэш, files_root остаётся пустым.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-API-BODY-LIMIT-001" requirement="REQ-API-BODY-LIMIT-001" kind="manual">
+    <statement>Запрос с Content-Length больше предела получает 413 с полем detail, приложение тело не читает. Тело без Content-Length читается с подсчётом и также отклоняется при превышении. Предел задан одной константой и не отменяет ограничения отдельных файлов.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-VIEW-TESTS-001" requirement="REQ-VIEW-TESTS-001" kind="manual">
+    <statement>npm-скрипт test запускает node --test с явной маской tests/*.test.mjs, все тесты интерфейса проходят локально и в Linux CI на Node.js 22. План регрессии ANCHOR7 вызывает и серверные, и фронтенд-тесты. Тесты читают локальные фикстуры, а не рабочие материалы, и дают закреплённые ожидаемые значения.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-H36-001" requirement="REQ-H36-001" kind="manual">
+    <statement>На учебных PPTX и XLSX проверены номера и порядок слайдов и листов, текст абзацев, строки таблиц, общие и встроенные строки, позиции пустых ячеек и предупреждения о сверке. Горизонтально объединённая ячейка не оставляет пустых колонок, процентный стиль показывается как 25%, а предупреждение листа содержит число объединённых ячеек. Повреждённый архив, XML с DOCTYPE или ENTITY и превышение предела XML отклоняются без выполнения кода и без потери оригинала; метод извлечения и предупреждения сохраняются в отчёте.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-H37-001" requirement="REQ-H37-001" kind="manual">
+    <statement>На учебном DOCX проверены вложенная таблица с отдельным номером и предупреждением, однократный колонтитул и нижний колонтитул, сноска без служебных разделителей и комментарий с автором. Нечитаемый колонтитул даёт предупреждение, а основной текст сохраняется. На учебном PDF ссылка видна рядом с текстом страницы, распознавание пробуется для страницы с изображением и без слов, а короткий осмысленный заголовок над изображением по-прежнему не запускает OCR.</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+</expectations>

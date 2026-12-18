@@ -1,0 +1,4 @@
+# Folder maps.  Every governed module must be covered by an include pattern;
+# each folder map should carry the ANCHOR7-MAP marker and mention its modules.
+[agents]
+include = ["src/**", "tests/test_coverage.py", "scripts/run_tests.py", "scripts/b6/*.py"]

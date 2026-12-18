@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Semantic review report produced by a reviewer agent. A reviewer may worsen a verdict, never improve it. -->
+<review version="1" role="review" reviewer="OpenCode-local-review"
+        run="68f102e99df94766c017936eb0d325c2891d675f103904e95289ed1f90c39f72"
+        candidate_id="96f5f729b1e95466c726a50cfd1350ed518a43ddb5fcb3b18f2044c3386da8cc">
+  <verdict target="EXP-C3-001" decision="pass" reason="Парный опыт выполнен. Совпали восемь SHA-256 и поля двух ожидающих заданий. Веб-панель оставила три статуса pending и ноль снимков в каталоге P3X. Просмотр задания обнаружен только в Streamlit. Порог замены не достигнут, отдельный запуск сохранён. Время менеджера неизвестно.">
+    <slice file="tests/test_coverage.py" from="35" to="55"/>
+    <slice file="docs/examples/c3.md" from="3" to="14"/>
+  </verdict>
+  <verdict target="EXP-A7-001" decision="pass" reason="Разметка содержит пять спорных и пять контрольных утверждений. Только у d144fcf совпал контекст. К трём локальным находкам добавилась G-02, пропущена FR-054. Два замечания о других свойствах контрольных требований учтены отдельно. Для двух более ранних редакций нет заключений, цена неизвестна. Подтверждён разбор одного среза.">
+    <slice file="tests/test_coverage.py" from="57" to="76"/>
+    <slice file="docs/examples/a7/README.md" from="9" to="34"/>
+  </verdict>
+  <verdict target="EXP-TRACKER-001" decision="pass" reason="В Chromium после перезагрузки и повторной записи PM-1 остались 100 ч при плане 80 ч, +20 ч и +25%, прогноз пуст. После исправления и добавления PM-2 сервер сохранил 60 и 40 ч, остатки 0 и 5, прогноз на экране 105 ч. В Markdown сверены роль, строка, редакция, решение и приёмка. Серверный тест отклонил дубль номера, несогласованную смету и отрицательный факт и сохранил исправление при восстановлении проекта.">
+    <slice file="src/pm_toolkit/schemas.py" from="267" to="290"/>
+    <slice file="prototype/src/tracker.ts" from="9" to="24"/>
+    <slice file="tests/test_workspace.py" from="175" to="198"/>
+  </verdict>
+  <verdict target="EXP-B6-PILOT-001" decision="pass" reason="На Windows после переноса проекта db3853ebe4a84553b083582fb91cde95 совпали восемь записей истории, уточнённое ТЗ, четыре SHA-256, источник Бриф, 25 ч и 37 500 ₽. Отдельно восстановлены тексты редакций 3 и 4. Потеря редакции 3 и усечённый PNG отклонены. Проверка пустого оглавления прошла ранее. На Ubuntu после пересоздания контейнера в GitHub Actions 49354914086 совпали редакция 8, история, ТЗ, смета и четыре SHA-256. На Windows с Docker Desktop проверка проекта ce29eb3a3ce84bbe897329c18d681fbc прошла после пересоздания контейнера и на копии. Потеря PNG дала HTTP 404, подмена дала HTTP 500. Оба отказа остановили проверку. Исходный том прошёл повторную сверку. Чистая Windows остаётся отдельным условием EXP-COMPOSE-001.">
+    <slice file="scripts/b6/pilot.py" from="65" to="87"/>
+    <slice file="scripts/b6/pilot.py" from="123" to="143"/>
+    <slice file="scripts/b6/pilot.py" from="153" to="175"/>
+    <slice file="scripts/b6/export.py" from="42" to="55"/>
+  </verdict>
+  <verdict target="EXP-PAGES-001" decision="pass" reason="Chromium с FastAPI после перезагрузки сравнил пять фрагментов из четырёх файлов в документах, ТЗ и смете. Суммы совпали с пилотом, внешних запросов не было. Две страницы конкурента открылись отдельно. После замены текста Карьеры редакция сметы № 1 открыла прежний текст. Пустой файл отклонён. Серверные тесты проверили границы, подмену и восстановление.">
+    <slice file="prototype/src/snapshots.ts" from="9" to="46"/>
+    <slice file="prototype/tests/snapshots.test.mjs" from="6" to="23"/>
+    <slice file="tests/test_workspace.py" from="160" to="178"/>
+  </verdict>
+  <verdict target="EXP-ACCEPTANCE-001" decision="pass" reason="Node сопоставил все 24 строки приложения В для 20 требований с исходным текстом. Chromium и FastAPI сохранили учебную проверку FR-014 после ввода наблюдения. Перезагрузка сохранила результат, правка лимита сняла зачёт, дубль скрыл редактор. FR-036 оставлен на уточнение. При ширине 390 пикселей страница без горизонтальной прокрутки. Сервер отклонил повтор ключа и пустое наблюдение.">
+    <slice file="prototype/src/acceptance.ts" from="26" to="55"/>
+    <slice file="prototype/tests/acceptance.test.mjs" from="10" to="36"/>
+    <slice file="tests/test_workspace.py" from="145" to="159"/>
+  </verdict>
+  <verdict target="EXP-HANDOFF-001" decision="pass" reason="В Chromium после перезагрузки скачаны описание требований и черновик с FR-1, DEC-001, рекомендацией B, выбором A, ответом, пунктом 5 протокола 7 и двумя версиями AppShell.tsx. После смены ответа и ТЗ выгрузка пометила обе причины перепроверки. Node проверил отсутствие материала и отделение FR-10. Сервер отверг неизвестный материал и снятие сохранённой ссылки.">
+    <slice file="prototype/src/handoff.ts" from="33" to="74"/>
+    <slice file="prototype/tests/handoff.test.mjs" from="16" to="34"/>
+    <slice file="tests/test_workspace.py" from="128" to="145"/>
+  </verdict>
+  <verdict target="EXP-CODE-EVIDENCE-001" decision="pass" reason="Chromium и FastAPI сохранили для FR-1 строки 12–17 из eb80b56 и 15 из d144fcf. Файлы сверены с git show. После перезагрузки скачанный Markdown содержит оба вывода и отметку об отсутствии наблюдения. После смены версии и текста FR-1 сохранены обе суммы, отмечены прежняя версия и два устаревших основания. Тест отклонил подмену, неверный диапазон и несовпадение сборки.">
+    <slice file="prototype/src/CodeEvidence.tsx" from="30" to="57"/>
+    <slice file="src/pm_toolkit/schemas.py" from="125" to="135"/>
+    <slice file="tests/test_workspace.py" from="76" to="100"/>
+  </verdict>
+  <verdict target="EXP-CHOICE-001" decision="pass" reason="Chromium с FastAPI показал до ответа только рекомендацию B. Пробелы не разрешили фиксацию. После перезагрузки DEC-001 сохранила B, выбор A, цитату, протокол, FR-1 и строку 1 сметы № 1. При смене ответа экспорт показал предупреждение. API вернул обе записи и 15 000 ₽. Тест проверил отказ при подмене основания и расхождении ответа.">
+    <slice file="prototype/src/Decisions.tsx" from="103" to="138"/>
+    <slice file="src/pm_toolkit/store.py" from="337" to="356"/>
+    <slice file="tests/test_workspace.py" from="102" to="128"/>
+  </verdict>
+  <verdict target="EXP-SCOPE-001" decision="pass" reason="В Chromium с FastAPI для № 1 видны Фильтры без пункта, FR-2 без работы и разница +3 000 ₽. После перезапуска основание Протокол 12 есть у № 1 и отсутствует у № 3. Черновик № 2 недоступен. На ширине 390 проверена смена текста FR-1, после сверки экспорт показал изменение объёма при прежней сумме 15 000 ₽. Тесты проверили исключённые строки, перестановку и дубли.">
+    <slice file="prototype/src/scope.ts" from="11" to="45"/>
+    <slice file="prototype/src/ScopeReview.tsx" from="55" to="98"/>
+    <slice file="tests/test_workspace.py" from="60" to="76"/>
+    <slice file="prototype/tests/scope.test.mjs" from="11" to="29"/>
+  </verdict>
+  <verdict target="EXP-SPEC-QUESTIONS-001" decision="pass" reason="Три теста Node прошли. На материалах пилота среди девяти открытых вопросов отсутствует только Q-23. Проверены границы раздела, похожие номера, старый формат и повторная вставка. В Chromium редактор и экспорт показали 9 из 10 после удаления Q-1. Вставка на ширине 390 вернула 10 из 10 и сохранила ручную правку.">
+    <slice file="prototype/src/specQuestions.ts" from="7" to="38"/>
+    <slice file="prototype/src/Discovery.tsx" from="605" to="619"/>
+    <slice file="prototype/tests/specQuestions.test.mjs" from="6" to="20"/>
+  </verdict>
+  <verdict target="EXP-RESERVE-001" decision="pass" reason="Chromium показал 10% по умолчанию и разбивку 18 + 1 + 1 ч. При общих 30% лимит сдачи составил 14 ч, при индивидуальных 20% — 16 ч. Стоимость 30 000 ₽ и срок 5 дней сохранились. После перезагрузки постановка первой редакции содержит 18 + 1 + 1 ч. В XLSX и КП есть условие о двух итерациях без лимита 18 ч.">
+    <slice file="prototype/src/project.ts" from="99" to="101"/>
+    <slice file="prototype/src/offer.ts" from="16" to="39"/>
+    <slice file="prototype/src/Estimate.tsx" from="20" to="44"/>
+  </verdict>
+  <verdict target="EXP-OFFER-VAT-001" decision="pass" reason="В Chromium смета на 30 ч при ставке 1 500 ₽/ч показала без НДС 45 000 ₽. При 5% НДС 2 250 ₽ и с НДС 47 250 ₽, то есть ровно × 1,05. Ставка 20% дала 9 000 ₽ и 54 000 ₽, после перезагрузки поле и суммы сохранили 20%. При 0% сумма с НДС равна 45 000 ₽. XLSX содержит колонки «НДС, ₽» и «С НДС, ₽» и итоги 2 250 и 47 250 при прежних колонках. Черновик КП содержит те же три суммы. Тест Node проверил 5, 20 и 0%, копейки и границы ставки, тест хранилища — сохранение vatRate после перезагрузки.">
+    <slice file="prototype/src/vat.ts" from="1" to="20"/>
+    <slice file="prototype/src/offer.ts" from="161" to="166"/>
+    <slice file="prototype/src/offer.ts" from="220" to="258"/>
+    <slice file="prototype/src/Estimate.tsx" from="138" to="142"/>
+    <slice file="prototype/src/Estimate.tsx" from="195" to="201"/>
+    <slice file="prototype/tests/vat.test.mjs" from="1" to="22"/>
+    <slice file="tests/test_workspace.py" from="222" to="232"/>
+  </verdict>
+  <verdict target="EXP-OFFER-001" decision="pass" reason="SQLite сохранил согласованные 18 000 ₽ при добавлении версии на 24 000 ₽. Попытки удаления и замены отклонены, восстановление сохранило обе версии.">
+    <evidence_ref seq="1512"/>
+  </verdict>
+  <verdict target="EXP-OFFER-UI-001" decision="pass" reason="В Chromium проверены предупреждения, перестановка, сверка, минимум 375 ₽ и раздельные задачи на 10 дней вместо 15. Для 48 ч с 11 декабря согласование занимает дни 2–6, дизайн второй страницы и вёрстка первой начались в день 7. Передача второго макета в день 7. Срок 9 рабочих дней до 23 декабря. Дополнительные 3 дня на второй макет дали 11 дней при тех же 48 ч. Проверены оба параллельных режима, нулевое ожидание, сохранённый график, XLSX и КП после перезагрузки.">
+    <slice file="prototype/src/offer.ts" from="100" to="149"/>
+    <slice file="prototype/src/Estimate.tsx" from="165" to="191"/>
+    <slice file="prototype/src/Estimate.tsx" from="76" to="116"/>
+  </verdict>
+  <verdict target="EXP-CI-001" decision="pass" reason="В публичном репозитории два обычных workflow: tests.yml запускает серверные и фронтенд-тесты на Python 3.12 и Node.js 22 через scripts/run_tests.py, b6.yml проверяет Docker Compose. Внутренний ANCHOR7 в публичную разработку не входит и в requirements-dev.txt не закреплён.">
+    <slice file=".github/workflows/tests.yml" from="1" to="29"/>
+  </verdict>
+  <verdict target="EXP-SOURCES-001" decision="pass" reason="Smoke single-product-tree подтвердил отсутствие каталога tools/ и наличие сборщика руководств в src/pm_toolkit/guide_builder. Подмодулей нет; исследовательские примеры находятся в docs/examples. Клиентские материалы и архивная история удалены из публикуемого дерева 18.12.2026.">
+    <slice file="anchor/smoke.toml" from="5" to="10"/>
+    <slice file="tests/test_coverage.py" from="1" to="20"/>
+  </verdict>
+  <verdict target="DEC-REPO-002" decision="pass" reason="Решение владельца 17.12.2026 выполнено: три встроенных legacy-сервиса удалены из рабочего дерева, сборщик руководств перенесён в приложение, исследовательские примеры находятся в docs/examples, архивный срез в публикуемом репозитории не сохраняется.">
+    <slice file="anchor/codes.xml" from="60" to="63"/>
+    <slice file="docs/architecture.md" from="5" to="7"/>
+  </verdict>
+  <verdict target="EXP-ARCH-001" decision="pass" reason="Сравнение A/B/C включает стоимость сопровождения и покрытие сценариев менеджера. Выбор A подтверждён REQ-UX-001. Индекс разделяет принятое ADR-0001 и предложенное ADR-0002.">
+    <slice file="docs/architecture.md" from="185" to="200"/>
+    <slice file="docs/adr/README.md" from="3" to="8"/>
+    <slice file="anchor/codes.xml" from="95" to="99"/>
+  </verdict>
+  <verdict target="EXP-INTRO-001" decision="pass" reason="Playwright открыл письмо, составил смету и изменил разработку до 14 ч. До подготовки ответа показаны 21 ч против 23,5 ч команды и отдельная ссылка на поддержку.">
+    <slice file="docs/prototype.html" from="48" to="70"/>
+  </verdict>
+  <verdict target="EXP-UX-001" decision="pass" reason="В support-example.html при 12 → 16 ч Playwright получил 18,5 → 23,5 ч. В документах выбор списка вместо формы сохранил прежний снимок и показал причину.">
+    <slice file="docs/support-example.html" from="88" to="106"/>
+    <slice file="tests/test_coverage.py" from="85" to="109"/>
+  </verdict>
+  <verdict target="EXP-VIEWS-001" decision="pass" reason="Playwright с FastAPI, запись №64. Из доски QA-A сохранена смета на 14 ч. Рабочий день и инструменты открыли те же 14 ч и 21 000 ₽. После создания QA-B с нулевой сметой и перезагрузки доска QA-A снова открыла 14 ч.">
+    <slice file="prototype/src/main.tsx" from="287" to="303"/>
+    <slice file="prototype/src/Discovery.tsx" from="265" to="311"/>
+  </verdict>
+  <verdict target="EXP-WORKSPACE-001" decision="pass" reason="Playwright с FastAPI повторно открыл QA-17 с brief.txt после перезагрузки. Автономный макет показал P1–P9, сайт и две группы конкурентов. В Маяке закрыт вопрос, сохранены две редакции по 104 ч, учебная съёмка обновила 3 из 5 глав до v2. Автономно файлы не сохраняются.">
+    <slice file="prototype/src/main.tsx" from="193" to="211"/>
+    <slice file="prototype/src/Guide.tsx" from="184" to="203"/>
+  </verdict>
+  <verdict target="EXP-FOUNDATION-001" decision="pass" reason="Тесты проверяют SHA-256 и байты вложения, встречи в 10 и 16 часов, независимые материалы трёх проектов и историю 3, 2, 1 после перезапуска.">
+    <evidence_ref seq="1506"/><evidence_ref seq="1507"/><evidence_ref seq="1515"/><evidence_ref seq="1516"/>
+  </verdict>
+  <verdict target="EXP-PACKAGE-001" decision="pass" reason="Тест загрузки пакета перехватил workspace.loaded."><evidence_ref seq="1513"/></verdict>
+  <verdict target="EXP-CREATE-001" decision="pass" reason="Идентификатор workspace.created совпал с первым из трёх проектов в проверке изоляции."><evidence_ref seq="1514"/></verdict>
+  <verdict target="EXP-RESTORE-001" decision="pass" reason="API вернул редакцию 4 и исходное имя, событие workspace.restored указало редакцию 1."><evidence_ref seq="1504"/></verdict>
+  <verdict target="EXP-TIMESTAMP-001" decision="pass" reason="Неверное время дало HTTP 422. При повторном чтении сохранилась редакция 1 с пустым списком источников."><evidence_ref seq="1503"/></verdict>
+  <verdict target="EXP-MODEL-LOG-001" decision="pass" reason="Подменный исполнитель прочитал начатую попытку. Для успеха и TimeoutError записана длительность, неизвестная цена помечена неполной.">
+    <evidence_ref seq="1510"/><evidence_ref seq="1511"/>
+  </verdict>
+  <verdict target="EXP-ATTEMPT-001" decision="pass" reason="Тест сопоставил attempt_id события начала с идентификатором строки SQLite."><evidence_ref seq="1508"/></verdict>
+  <verdict target="EXP-CALL-001" decision="pass" reason="Идентификаторы model.call и model.attempt_started совпали. Внутри исполнителя уже видна попытка started."><evidence_ref seq="1509"/></verdict>
+  <verdict target="EXP-PROMPT-001" decision="pass" reason="API вернул 201, тест прочитал сохранённую версию v1 для начатой попытки."><evidence_ref seq="1505"/></verdict>
+  <verdict target="EXP-H34-001" decision="pass" reason="Проверены таблица HTML без текста скрипта и письмо Windows-1251 при добавлении в существующий проект. Оригинал совпал побайтно, изменение отчёта отклонено с 409.">
+    <slice file="tests/test_workspace.py" from="595" to="616"/>
+    <slice file="src/pm_toolkit/materials.py" from="135" to="156"/>
+  </verdict>
+  <verdict target="EXP-H34-002" decision="pass" reason="На учебных DOCX и HTML проверены абзацы, вкладки, строки таблицы и встроенный JSON. Удалённый текст ревизии не попал в материал, встроенное изображение заменено пометкой, предупреждения о таблице и __CATALOG__ сохранены. На реальных файлах заказчика DOCX дал 20 130 знаков с RedOS и PostgreSQL, HTML-атлас 53 164 знака с __CATALOG__ и без data:image.">
+    <slice file="src/pm_toolkit/materials.py" from="29" to="134"/>
+    <slice file="tests/test_workspace.py" from="534" to="577"/>
+  </verdict>
+  <verdict target="EXP-H35-001" decision="pass" reason="Chrome показал две страницы с текстом из трёх. Строка Catalog содержит одну сумму, скан сохранил дату и русские слова, пропуск на третьей странице отмечен. Проверен отказ при отсутствии языковых данных. Для MinerU basic зафиксирована ошибка кириллицы.">
+    <slice file="tests/test_workspace.py" from="514" to="532"/>
+    <slice file="docs/examples/materials/README.md" from="5" to="13"/>
+  </verdict>
+  <verdict target="EXP-STORE-RESTORE-001" decision="pass" reason="Тест восстановил первую редакцию после добавления источника, вопроса, карточки решения с историей, свидетельства по коду, проверки приёмки, сверки объёма и согласованной сметы. Название вернулось к старой редакции, все добавочные записи остались, повторного источника нет, объединённое состояние прошло проверку контракта.">
+    <slice file="src/pm_toolkit/store.py" from="533" to="603"/>
+    <slice file="src/pm_toolkit/store.py" from="497" to="532"/>
+    <slice file="tests/test_workspace.py" from="330" to="389"/>
+  </verdict>
+  <verdict target="EXP-PATH-SCOPE-001" decision="pass" reason="Идентификаторы ..\..\каталог, абсолютный путь и C:\каталог отклонены как отсутствующий проект до создания каталогов. Существующий 32-значный id без проекта тоже не создал каталог, files_root остался пустым. API с закодированным обратным слэшем ответил 404.">
+    <slice file="src/pm_toolkit/store.py" from="173" to="196"/>
+    <slice file="tests/test_workspace.py" from="390" to="410"/>
+    <slice file="tests/test_workspace.py" from="749" to="760"/>
+  </verdict>
+  <verdict target="EXP-API-BODY-LIMIT-001" decision="pass" reason="Запрос с Content-Length больше предела получил 413 с полем detail, и приложение тело не читало. Тело без Content-Length читалось с подсчётом и отклонялось при превышении. Предел задан одной константой 128 МиБ поверх отдельных ограничений файлов.">
+    <slice file="src/pm_toolkit/app.py" from="45" to="100"/>
+    <slice file="tests/test_workspace.py" from="777" to="819"/>
+  </verdict>
+  <verdict target="EXP-VIEW-TESTS-001" decision="pass" reason="npm-скрипт test запускает node --test с явной маской tests/*.test.mjs; 22 теста интерфейса проходят локально и в CI на Node.js 22. План регрессии ANCHOR7 вызывает scripts/run_tests.py, который выполняет серверные и фронтенд-тесты. Тесты используют локальные фикстуры, а не рабочие материалы.">
+    <slice file="scripts/run_tests.py" from="24" to="47"/>
+    <slice file="anchor/tests.toml" from="4" to="8"/>
+    <slice file="prototype/package.json" from="4" to="7"/>
+    <slice file="prototype/tests/specQuestions.test.mjs" from="6" to="20"/>
+    <slice file="prototype/tests/acceptance.test.mjs" from="7" to="8"/>
+  </verdict>
+  <verdict target="EXP-UX-SIMPLE-001" decision="pass" reason="В браузере проверены пять разделов и все 18 экранов. Смета: проект из письма открывается на обзоре; работа 5 ч дизайна и 9 ч разработки при 5% даёт 22050 ₽ с НДС и 8 раб. дн.; КП-1.md скачан; новая работа получает фокус, пустые поля размечены, строку можно удалить, неизменённая редакция не сохраняется повторно. «Изменения» ведутся тремя шагами с сохранением введённого текста; «Приёмка» добавляет критерий к выбранному требованию без повторного заголовка, Enter и сообщение о результате работают; «Рабочий день» показывает ближайшие действия, смету, исполнение и материалы; «Инструменты» сгруппированы по пяти разделам; поиск находит записи, закрывается по Escape и клику вне, не переносится между проектами. Вторичные панели материалов свёрнуты, основа руководства показывает текущие значения, у согласования есть переход к этапу. На 375 px поиск занимает всю ширину без горизонтальной прокрутки, работа отображается карточкой 336 px, итог сметы с сохранением виден при прокрутке; на 768 px меню свёрнуто. Сборка и регрессия: 55 серверных и 22 frontend теста прошли. Повторный обзор 18.12.2026: Смета показывает компактные строки с раскрытием редактора и липким итогом, названия разделов сведены к Материалам, Проверке требований и Скриншотам, счётчики и склонения согласованы, ответ закрытого вопроса виден текстом.">
+    <slice file="prototype/src/Overview.tsx" from="1" to="35"/>
+    <slice file="prototype/src/main.tsx" from="1" to="40"/>
+    <slice file="prototype/src/Estimate.tsx" from="73" to="100"/>
+  </verdict>
+  <verdict target="EXP-CLOSEOUT-001" decision="pass" reason="Технические задачи закрыты и проверены на объединённом дереве: сборщик руководств перенесён в приложение и включён в общую регрессию, 105 Python и 22 frontend теста проходят, smoke и строгая проверка успешны. Реальный выпуск DOCX и PDF через API на глубоком пути и в браузере создан, SHA-256 совпали после повторного открытия, сбой не публикует частичный комплект; Docker-образ workspace собран и проверен сквозным сценарием выпуска. Импорт 66-страничного PDF извлёк все страницы без потерь и лишних слов относительно текстового слоя; порядок колонок остаётся эвристическим без независимой визуальной приёмки. Исполнитель моделей проверен на локальном fake HTTP, каждый повтор имеет отдельную заранее записанную попытку, неизвестная стоимость неполна; платный вызов не выполнялся. Реальные входы пилота и независимая аттестация остаются внешними условиями; OpenDesign отменён владельцем.">
+    <slice file="CHANGELOG.md" from="5" to="14"/>
+    <slice file="docs/architecture.md" from="5" to="7"/>
+    <slice file="tests/test_guide_builder.py" from="1" to="24"/>
+    <slice file="tests/test_materials.py" from="12" to="63"/>
+    <slice file="tests/test_guide_releases.py" from="19" to="72"/>
+    <slice file="tests/test_model_runner.py" from="87" to="124"/>
+    <slice file="tests/test_closeout_api.py" from="31" to="55"/>
+  </verdict>
+  <verdict target="EXP-H36-001" decision="pass" reason="На учебных PPTX и XLSX проверены порядок слайдов и листов по связям презентации и книги, абзацы, таблицы, общие и встроенные строки, даты, позиции пустых ячеек и предупреждения о таблицах, листах, изображениях и нерассчитанных формулах. Горизонтально объединённая ячейка A5:B5 выведена без пустой колонки, процентный стиль дал 25%, а предупреждение листа содержит число объединённых ячеек; на учебной смете merged-заголовки свернулись, а НДС и резерв показаны как 5%, 20% и 10%. Битый архив, XML с DOCTYPE или ENTITY и превышение общего предела XML отклоняются с сохранением исходной заметки. Прошли четыре новых теста материалов, полная регрессия 107 Python и 22 frontend, сборка интерфейса и smoke.">
+    <slice file="src/pm_toolkit/materials.py" from="153" to="183"/>
+    <slice file="src/pm_toolkit/materials.py" from="185" to="293"/>
+    <slice file="src/pm_toolkit/materials.py" from="295" to="486"/>
+    <slice file="src/pm_toolkit/materials.py" from="661" to="680"/>
+    <slice file="tests/test_materials_formats.py" from="108" to="168"/>
+  </verdict>
+  <verdict target="EXP-H37-001" decision="pass" reason="На учебном DOCX вложенная таблица получила отдельный номер 2 и предупреждение, колонтитул прочитан один раз при двух ссылках, нижний колонтитул добавлен, служебный разделитель сноски пропущен, сноска и комментарий с автором извлечены. Колонтитул с DOCTYPE дал предупреждение, основной текст остался. На учебном PDF ссылка выведена рядом с текстом, страница с изображением и только числами запустила OCR и получила пометку распознавания, а осмысленный заголовок над изображением OCR не запустил. Текстовая стратегия find_tables дала таблицы на всю страницу для обычной раскладки, поэтому таблицы без линий не добавлены. Прошли 7 новых тестов, всего 114 Python и 22 frontend, smoke и строгая проверка.">
+    <slice file="src/pm_toolkit/materials.py" from="95" to="163"/>
+    <slice file="src/pm_toolkit/materials.py" from="164" to="260"/>
+    <slice file="src/pm_toolkit/materials.py" from="721" to="762"/>
+    <slice file="tests/test_materials_extra.py" from="1" to="123"/>
+  </verdict>
+</review>

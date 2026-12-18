@@ -1,0 +1,68 @@
+[project]
+name = "pm-toolkit"
+preset = "default"
+
+[paths]
+registry = "anchor/codes.xml"
+expectations = "anchor/expectations.xml"
+classifiers = "anchor/classifiers.xml"
+tools = "anchor/tools.xml"
+ui = "anchor/ui.xml"
+review = "anchor/review.xml"
+review_final = "anchor/review_final.json"
+log = "anchor/evidence.jsonl"
+graph = "anchor/graph.json"
+maps = "anchor/agents_map.toml"
+permissions = "anchor/permissions.xml"
+web = "anchor/web.xml"
+smoke_plan = "anchor/smoke.toml"
+tests_plan = "anchor/tests.toml"
+regression = "anchor/regression.json"
+attestation = ".anchor7/attestation.json"
+
+[cycle]
+require_attestation = false
+
+[scan]
+# Smoke проверяет единое дерево продукта и отсутствие встроенных legacy-сервисов.
+include = [
+  "tests/test_coverage.py",
+  "scripts/run_tests.py",
+  "scripts/b6/*.py",
+  "src/**/*.py", "src/**/*.ts", "src/**/*.tsx",
+]
+exclude = ["**/node_modules/**", "**/.venv/**", "**/__pycache__/**", "**/dist/**", "**/build/**"]
+ui_include = ["src/**/*.tsx"]
+web_include = ["src/**/*.tsx"]
+
+[maps]
+require = false
+freshness = "warn"
+names = ["AGENTS.md"]
+
+[permissions]
+required = false
+
+[headers]
+format = "xml"         # any | xml | legacy; xml makes H49 a failure
+
+[evidence]
+status_ok = ["ok", "pass", "success", "proved"]
+status_fail = ["fail", "failed", "error"]
+require_envelope = false
+actor = "agent:executor"
+signature = "off"      # off | warn | fail; E27 always fails
+max_age = 0            # "24h" fails a stale proof (G08)
+classifiers = "warn"   # off | warn | fail; E32/E33 check record classifiers
+
+[check]
+mode = "full"
+
+[smoke]
+timeout = 60
+
+[tests]
+timeout = 600
+
+[gate]
+strict = false

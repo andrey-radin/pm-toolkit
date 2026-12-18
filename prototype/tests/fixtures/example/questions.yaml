@@ -1,0 +1,69 @@
+- id: Q-1
+  question: Учебный вопрос 1?
+  status: открыт
+- id: Q-2
+  question: Учебный вопрос 2?
+  status: открыт
+- id: Q-3
+  question: Учебный вопрос 3?
+  status: открыт
+- id: Q-4
+  question: Учебный вопрос 4?
+  status: открыт
+- id: Q-5
+  question: Учебный вопрос 5?
+  status: открыт
+- id: Q-6
+  question: Учебный вопрос 6?
+  status: открыт
+- id: Q-7
+  question: Учебный вопрос 7?
+  status: открыт
+- id: Q-8
+  question: Учебный вопрос 8?
+  status: открыт
+- id: Q-9
+  question: Учебный вопрос 9?
+  status: закрыт
+- id: Q-10
+  question: Учебный вопрос 10?
+  status: закрыт
+- id: Q-11
+  question: Учебный вопрос 11?
+  status: закрыт
+- id: Q-12
+  question: Учебный вопрос 12?
+  status: закрыт
+- id: Q-13
+  question: Учебный вопрос 13?
+  status: закрыт
+- id: Q-14
+  question: Учебный вопрос 14?
+  status: закрыт
+- id: Q-15
+  question: Учебный вопрос 15?
+  status: закрыт
+- id: Q-16
+  question: Учебный вопрос 16?
+  status: закрыт
+- id: Q-17
+  question: Учебный вопрос 17?
+  status: закрыт
+- id: Q-18
+  question: Учебный вопрос 18?
+  status: закрыт
+- id: Q-19
+  question: Учебный вопрос 19?
+  status: закрыт
+- id: Q-20
+  question: Учебный вопрос 20?
+  status: закрыт
+- id: Q-21
+  question: Учебный вопрос 21?
+  status: закрыт
+- id: Q-22
+  question: Учебный вопрос 22?
+  status: закрыт
+- id: Q-23
+  question: Учебный вопрос 23?
+  status: открыт

@@ -1,0 +1,25 @@
+services:
+  workspace:
+    build:
+      context: .
+      target: workspace
+    ports:
+      - "127.0.0.1:${PM_TOOLKIT_PORT:-8000}:8000"
+    volumes:
+      - workspace:/data
+
+  pilot:
+    profiles: [pilot]
+    build:
+      context: .
+      target: pilot
+    network_mode: service:workspace
+    depends_on:
+      workspace:
+        condition: service_healthy
+    volumes:
+      - checks:/results
+
+volumes:
+  workspace:
+  checks:
