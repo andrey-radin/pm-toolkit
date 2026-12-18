@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 9,
+  "semantic_profile": "c4-review",
+  "diagram_type": "c4",
+  "c4_level": "container",
+  "review_state": "ADR-0001 ACCEPTED",
+  "rough_seed": 20261218,
+  "scope": "PM Toolkit",
+  "quality_profile": "standard",
+  "width": 1100,
+  "height": 780,
+  "title": "PM Toolkit · Контур приложения",
+  "subtitle": "вариант A: один репозиторий, общий project_id, единый интерфейс",
+  "containers": [
+    {
+      "id": "pm-toolkit",
+      "x": 250,
+      "y": 150,
+      "width": 580,
+      "height": 480,
+      "label": "PM Toolkit",
+      "subtitle": "один репозиторий · вариант A"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "manager",
+      "kind": "review_card",
+      "c4_type": "person",
+      "x": 50,
+      "y": 220,
+      "width": 170,
+      "height": 96,
+      "label": "Менеджер студии",
+      "description": "ведёт проект",
+      "stroke": "#356a8a"
+    },
+    {
+      "id": "ui",
+      "kind": "review_card",
+      "c4_type": "container",
+      "parent": "pm-toolkit",
+      "x": 290,
+      "y": 220,
+      "width": 210,
+      "height": 96,
+      "label": "Интерфейс",
+      "description": "проект, смета, руководство",
+      "technology": "React 19 · Mantine"
+    },
+    {
+      "id": "api",
+      "kind": "review_card",
+      "c4_type": "container",
+      "parent": "pm-toolkit",
+      "x": 590,
+      "y": 220,
+      "width": 210,
+      "height": 96,
+      "label": "API приложения",
+      "description": "единый вход по project_id",
+      "technology": "FastAPI",
+      "stroke": "#a44a3f"
+    },
+    {
+      "id": "modules",
+      "kind": "review_card",
+      "c4_type": "container",
+      "parent": "pm-toolkit",
+      "x": 290,
+      "y": 360,
+      "width": 210,
+      "height": 96,
+      "label": "Модули проекта",
+      "description": "материалы · требования · смета",
+      "technology": "Python 3.12",
+      "stroke": "#356a8a"
+    },
+    {
+      "id": "guide",
+      "kind": "review_card",
+      "c4_type": "container",
+      "parent": "pm-toolkit",
+      "x": 590,
+      "y": 360,
+      "width": 210,
+      "height": 96,
+      "label": "Сборка руководства",
+      "description": "главы → DOCX и PDF",
+      "technology": "python-docx",
+      "stroke": "#c06b35"
+    },
+    {
+      "id": "store",
+      "kind": "review_card",
+      "c4_type": "container",
+      "parent": "pm-toolkit",
+      "x": 290,
+      "y": 500,
+      "width": 210,
+      "height": 96,
+      "label": "Данные проекта",
+      "description": "редакции, оригиналы, выпуски",
+      "technology": "SQLite + файлы",
+      "stroke": "#356a8a"
+    },
+    {
+      "id": "assistant",
+      "kind": "review_card",
+      "c4_type": "container",
+      "parent": "pm-toolkit",
+      "x": 590,
+      "y": 500,
+      "width": 210,
+      "height": 96,
+      "label": "Помощник по тексту",
+      "description": "черновик главы по кнопке",
+      "technology": "журнал попыток",
+      "stroke": "#c06b35"
+    },
+    {
+      "id": "libreoffice",
+      "kind": "review_card",
+      "c4_type": "external_system",
+      "x": 880,
+      "y": 360,
+      "width": 170,
+      "height": 96,
+      "label": "LibreOffice",
+      "description": "поля и PDF",
+      "stroke": "#7a5c99"
+    },
+    {
+      "id": "model-runner",
+      "kind": "review_card",
+      "c4_type": "external_system",
+      "x": 880,
+      "y": 500,
+      "width": 170,
+      "height": 96,
+      "label": "Исполнитель модели",
+      "description": "серверный HTTP-вызов",
+      "stroke": "#7a5c99"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "manager-ui",
+      "source": "manager",
+      "target": "ui",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "read",
+      "label": "вход",
+      "protocol": "HTTPS"
+    },
+    {
+      "id": "ui-api",
+      "source": "ui",
+      "target": "api",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control",
+      "label": "запросы",
+      "protocol": "HTTP"
+    },
+    {
+      "id": "api-modules",
+      "source": "api",
+      "target": "modules",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "control",
+      "label": "вызов",
+      "protocol": "HTTP"
+    },
+    {
+      "id": "api-guide",
+      "source": "api",
+      "target": "guide",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "label": "сборка",
+      "protocol": "internal"
+    },
+    {
+      "id": "modules-store",
+      "source": "modules",
+      "target": "store",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write",
+      "label": "данные",
+      "protocol": "SQL"
+    },
+    {
+      "id": "guide-libreoffice",
+      "source": "guide",
+      "target": "libreoffice",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control",
+      "label": "выпуск",
+      "protocol": "UNO"
+    },
+    {
+      "id": "assistant-model",
+      "source": "assistant",
+      "target": "model-runner",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control",
+      "label": "модель",
+      "protocol": "HTTPS"
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 690,
+  "legend_locked": true,
+  "legend": [
+    { "flow": "control", "label": "вызов" },
+    { "flow": "write", "label": "запись" },
+    { "flow": "read", "label": "чтение" }
+  ],
+  "footer": "Пилот · fireworks-tech-graph · стиль 9 C4 Review Canvas · схема к ADR-0001",
+  "footer_x": 48,
+  "footer_y": 745
+}

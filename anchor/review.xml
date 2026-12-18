@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Semantic review report produced by a reviewer agent. A reviewer may worsen a verdict, never improve it. -->
 <review version="1" role="review" reviewer="OpenCode-local-review"
-        run="68f102e99df94766c017936eb0d325c2891d675f103904e95289ed1f90c39f72"
-        candidate_id="96f5f729b1e95466c726a50cfd1350ed518a43ddb5fcb3b18f2044c3386da8cc">
+        run="4b0efb2ebe0ef02f109d7d0e266400a7c314775da4cf93cd3efd51e113a664d5"
+        candidate_id="b0ad2d3775526f9df2a32d8d8f3277e57499579f32044424efa08c21fcfc38db">
   <verdict target="EXP-C3-001" decision="pass" reason="Парный опыт выполнен. Совпали восемь SHA-256 и поля двух ожидающих заданий. Веб-панель оставила три статуса pending и ноль снимков в каталоге P3X. Просмотр задания обнаружен только в Streamlit. Порог замены не достигнут, отдельный запуск сохранён. Время менеджера неизвестно.">
     <slice file="tests/test_coverage.py" from="35" to="55"/>
     <slice file="docs/examples/c3.md" from="3" to="14"/>
@@ -73,7 +73,7 @@
     <slice file="tests/test_workspace.py" from="222" to="232"/>
   </verdict>
   <verdict target="EXP-OFFER-001" decision="pass" reason="SQLite сохранил согласованные 18 000 ₽ при добавлении версии на 24 000 ₽. Попытки удаления и замены отклонены, восстановление сохранило обе версии.">
-    <evidence_ref seq="1512"/>
+    <evidence_ref seq="1542"/>
   </verdict>
   <verdict target="EXP-OFFER-UI-001" decision="pass" reason="В Chromium проверены предупреждения, перестановка, сверка, минимум 375 ₽ и раздельные задачи на 10 дней вместо 15. Для 48 ч с 11 декабря согласование занимает дни 2–6, дизайн второй страницы и вёрстка первой начались в день 7. Передача второго макета в день 7. Срок 9 рабочих дней до 23 декабря. Дополнительные 3 дня на второй макет дали 11 дней при тех же 48 ч. Проверены оба параллельных режима, нулевое ожидание, сохранённый график, XLSX и КП после перезагрузки.">
     <slice file="prototype/src/offer.ts" from="100" to="149"/>
@@ -112,18 +112,18 @@
     <slice file="prototype/src/Guide.tsx" from="184" to="203"/>
   </verdict>
   <verdict target="EXP-FOUNDATION-001" decision="pass" reason="Тесты проверяют SHA-256 и байты вложения, встречи в 10 и 16 часов, независимые материалы трёх проектов и историю 3, 2, 1 после перезапуска.">
-    <evidence_ref seq="1506"/><evidence_ref seq="1507"/><evidence_ref seq="1515"/><evidence_ref seq="1516"/>
+    <evidence_ref seq="1536"/><evidence_ref seq="1537"/><evidence_ref seq="1545"/><evidence_ref seq="1546"/>
   </verdict>
-  <verdict target="EXP-PACKAGE-001" decision="pass" reason="Тест загрузки пакета перехватил workspace.loaded."><evidence_ref seq="1513"/></verdict>
-  <verdict target="EXP-CREATE-001" decision="pass" reason="Идентификатор workspace.created совпал с первым из трёх проектов в проверке изоляции."><evidence_ref seq="1514"/></verdict>
-  <verdict target="EXP-RESTORE-001" decision="pass" reason="API вернул редакцию 4 и исходное имя, событие workspace.restored указало редакцию 1."><evidence_ref seq="1504"/></verdict>
-  <verdict target="EXP-TIMESTAMP-001" decision="pass" reason="Неверное время дало HTTP 422. При повторном чтении сохранилась редакция 1 с пустым списком источников."><evidence_ref seq="1503"/></verdict>
+  <verdict target="EXP-PACKAGE-001" decision="pass" reason="Тест загрузки пакета перехватил workspace.loaded."><evidence_ref seq="1543"/></verdict>
+  <verdict target="EXP-CREATE-001" decision="pass" reason="Идентификатор workspace.created совпал с первым из трёх проектов в проверке изоляции."><evidence_ref seq="1544"/></verdict>
+  <verdict target="EXP-RESTORE-001" decision="pass" reason="API вернул редакцию 4 и исходное имя, событие workspace.restored указало редакцию 1."><evidence_ref seq="1534"/></verdict>
+  <verdict target="EXP-TIMESTAMP-001" decision="pass" reason="Неверное время дало HTTP 422. При повторном чтении сохранилась редакция 1 с пустым списком источников."><evidence_ref seq="1533"/></verdict>
   <verdict target="EXP-MODEL-LOG-001" decision="pass" reason="Подменный исполнитель прочитал начатую попытку. Для успеха и TimeoutError записана длительность, неизвестная цена помечена неполной.">
-    <evidence_ref seq="1510"/><evidence_ref seq="1511"/>
+    <evidence_ref seq="1540"/><evidence_ref seq="1541"/>
   </verdict>
-  <verdict target="EXP-ATTEMPT-001" decision="pass" reason="Тест сопоставил attempt_id события начала с идентификатором строки SQLite."><evidence_ref seq="1508"/></verdict>
-  <verdict target="EXP-CALL-001" decision="pass" reason="Идентификаторы model.call и model.attempt_started совпали. Внутри исполнителя уже видна попытка started."><evidence_ref seq="1509"/></verdict>
-  <verdict target="EXP-PROMPT-001" decision="pass" reason="API вернул 201, тест прочитал сохранённую версию v1 для начатой попытки."><evidence_ref seq="1505"/></verdict>
+  <verdict target="EXP-ATTEMPT-001" decision="pass" reason="Тест сопоставил attempt_id события начала с идентификатором строки SQLite."><evidence_ref seq="1538"/></verdict>
+  <verdict target="EXP-CALL-001" decision="pass" reason="Идентификаторы model.call и model.attempt_started совпали. Внутри исполнителя уже видна попытка started."><evidence_ref seq="1539"/></verdict>
+  <verdict target="EXP-PROMPT-001" decision="pass" reason="API вернул 201, тест прочитал сохранённую версию v1 для начатой попытки."><evidence_ref seq="1535"/></verdict>
   <verdict target="EXP-H34-001" decision="pass" reason="Проверены таблица HTML без текста скрипта и письмо Windows-1251 при добавлении в существующий проект. Оригинал совпал побайтно, изменение отчёта отклонено с 409.">
     <slice file="tests/test_workspace.py" from="595" to="616"/>
     <slice file="src/pm_toolkit/materials.py" from="135" to="156"/>
@@ -183,5 +183,11 @@
     <slice file="src/pm_toolkit/materials.py" from="164" to="260"/>
     <slice file="src/pm_toolkit/materials.py" from="721" to="762"/>
     <slice file="tests/test_materials_extra.py" from="1" to="123"/>
+  </verdict>
+  <verdict target="EXP-GUIDE-FIGURES-001" decision="pass" reason="Вложенный путь diagrams/…png проходит изолированный выпуск: тест workspace с LibreOffice опубликовал DOCX и PDF, а inspect_docx подтвердил совпадение встроенного изображения, подписи, SEQ и закладки ris_1. Быстрый тест без LibreOffice проверяет то же для DOCX. Подмена и пропажа PNG отклоняются существующими тестами, частичный выпуск не публикуется.">
+    <slice file="tests/test_guide_builder.py" from="125" to="134"/>
+    <slice file="tests/test_guide_builder.py" from="237" to="246"/>
+    <slice file="src/pm_toolkit/guide_builder/release.py" from="32" to="37"/>
+    <slice file="src/pm_toolkit/guide_builder/release.py" from="80" to="138"/>
   </verdict>
 </review>

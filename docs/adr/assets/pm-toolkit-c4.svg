@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" data-generator="fireworks-tech-graph" data-schema-version="1" data-text-metrics="heuristic-v1" data-style-id="9" data-visual-theme="C4 Review Canvas" data-diagram-type="c4" data-motion-scene="" data-semantic-profile="c4-review" data-semantic-valid="true" data-quality-profile="standard" data-max-bends-per-edge="12" data-max-total-bends="100" data-max-route-stretch="5.0" data-max-bridged-crossings="8" data-min-node-gap="0.0" data-min-container-gutter="0.0" data-min-label-clearance="2.0" data-min-segment-length="0.0">
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#365f56"/>
+    </marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#a44a3f"/>
+    </marker>
+    <marker id="arrowC" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#356a8a"/>
+    </marker>
+    <marker id="arrowE" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c06b35"/>
+    </marker>
+    <marker id="arrowF" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7a5c99"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#b13e53"/>
+    </marker>
+    <marker id="arrowH" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#746b60"/>
+    </marker>
+    <pattern id="reviewGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#8c7d68" fill-opacity="0.18"/>
+    </pattern>
+    <style>
+    text { font-family: 'Avenir Next', Avenir, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+    .title { font-size: 27px; font-weight: 700; fill: #24312f; }
+    .subtitle { font-size: 13px; font-weight: 500; fill: #6f756f; }
+    .section { font-size: 13px; font-weight: 700; fill: #5b5144; letter-spacing: 1.4px; }
+    .section-sub { font-size: 12px; font-weight: 500; fill: #756753; }
+    .node-title { font-weight: 700; fill: #24312f; }
+    .node-sub { font-weight: 500; fill: #5f665f; }
+    .node-type { font-size: 10px; font-weight: 700; fill: #8a6f43; letter-spacing: 0.08em; }
+    .arrow-label { font-size: 12px; font-weight: 600; fill: #4b5563; }
+    .legend { font-size: 12px; font-weight: 500; fill: #5f665f; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #656b61; }
+    .metric-label { font-size: 8.5px; font-weight: 700; fill: #656b61; text-transform: uppercase; }
+    .metric-value { font-size: 9.5px; font-weight: 700; fill: #24312f; }
+    </style>
+  </defs>
+  <rect data-graph-role="background" width="1100.0" height="780.0" fill="#f7f2e8"/>
+  <rect data-graph-role="decoration" width="1100.0" height="780.0" fill="url(#reviewGrid)"/>
+  <text x="48.0" y="48" text-anchor="start" class="title">PM Toolkit · Контур приложения</text>
+  <text x="48.0" y="72" text-anchor="start" class="subtitle">вариант A: один репозиторий, общий project_id, единый интерфейс</text>
+  <g id="style-signature" data-graph-role="decoration" data-style-signature="c4-review-board">
+    <rect x="876.0" y="22.0" width="176.0" height="34.0" rx="7" fill="#fffdf7" stroke="#8c7d68" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <path d="M 888.0 39.0 l 5 5 9 -11" fill="none" stroke="#365f56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text data-full-text="C4 · CONTAINER VIEW" x="910.0" y="36.0" font-size="8.5" font-weight="800" fill="#8a6f43">C4 · CONTAINER VIEW</text>
+    <text data-full-text="ADR-0001 ACCEPTED" x="910.0" y="49.0" font-size="8" font-weight="700" fill="#5f665f">ADR-0001 ACCEPTED</text>
+  </g>
+  <g id="pm-toolkit" data-graph-role="container" data-container-id="pm-toolkit" data-semantic-role="boundary" data-graph-bounds="250,150,830,630">
+  <rect data-graph-role="container" x="250.0" y="150.0" width="580.0" height="480.0" rx="16.0" fill="rgba(255,253,247,0.48)" stroke="#8c7d68" stroke-width="1.4" stroke-dasharray="9 6"/>
+  <rect data-graph-role="decoration" x="251.442" y="152.522" width="576.0" height="476.0" rx="15.0" fill="none" stroke="#8c7d68" stroke-width="0.9" stroke-dasharray="13 7" opacity="0.42"/>
+  <text x="268.0" y="174.0" class="section">PM Toolkit</text>
+  <text x="268.0" y="194.0" class="section-sub">один репозиторий · вариант A</text>
+    <rect id="pm-toolkit-header" data-graph-role="reserved" data-reserved-kind="container-header" x="258" y="156" width="214.32" height="54" fill="none" stroke="none"/>
+  </g>
+  <path id="manager-ui-review-stroke" data-graph-role="decoration" data-owner="manager-ui" d="M 220,268 L 290,268" fill="none" stroke="#356a8a" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.30" stroke-dashoffset="0.65"/>
+  <path id="manager-ui" data-graph-role="edge" data-edge-id="manager-ui" data-source="manager" data-target="ui" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="HTTPS" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 220,268 L 290,268" fill="none" stroke="#356a8a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="ui-api-review-stroke" data-graph-role="decoration" data-owner="ui-api" d="M 500,268 L 520.4,268 L 520.4,277 L 590,277" fill="none" stroke="#365f56" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.30" stroke-dashoffset="0.65"/>
+  <path id="ui-api" data-graph-role="edge" data-edge-id="ui-api" data-source="ui" data-target="api" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="HTTP" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="2" data-route-stretch="1.0" data-bridges="" d="M 500,268 L 520.4,268 L 520.4,277 L 590,277" fill="none" stroke="#365f56" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="api-modules-bridge-mask" data-graph-role="bridge-mask" data-owner="api-modules" d="M 590,259 L 590,278 L 524,278 L 524,408 L 500,408" fill="none" stroke="#f7f2e8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="api-modules-review-stroke" data-graph-role="decoration" data-owner="api-modules" d="M 590,259 L 590,278 L 524,278 L 524,408 L 500,408" fill="none" stroke="#365f56" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.30" stroke-dashoffset="0.25"/>
+  <path id="api-modules" data-graph-role="edge" data-edge-id="api-modules" data-source="api" data-target="modules" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="HTTP" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="3" data-route-stretch="1.0" data-bridges="590,277" d="M 590,259 L 590,278 L 524,278 L 524,408 L 500,408" fill="none" stroke="#365f56" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="api-guide-review-stroke" data-graph-role="decoration" data-owner="api-guide" d="M 695,316 L 695,360" fill="none" stroke="#365f56" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.30" stroke-dashoffset="-1.11"/>
+  <path id="api-guide" data-graph-role="edge" data-edge-id="api-guide" data-source="api" data-target="guide" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="internal" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 695,316 L 695,360" fill="none" stroke="#365f56" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="modules-store-review-stroke" data-graph-role="decoration" data-owner="modules-store" d="M 395,456 L 395,500" fill="none" stroke="#a44a3f" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.30" stroke-dashoffset="-0.72"/>
+  <path id="modules-store" data-graph-role="edge" data-edge-id="modules-store" data-source="modules" data-target="store" data-edge-kind="flow" data-topic-id="" data-flow="write" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="SQL" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 395,456 L 395,500" fill="none" stroke="#a44a3f" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowB)"/>
+  <path id="guide-libreoffice-review-stroke" data-graph-role="decoration" data-owner="guide-libreoffice" d="M 800,408 L 880,408" fill="none" stroke="#365f56" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.30" stroke-dashoffset="0.36"/>
+  <path id="guide-libreoffice" data-graph-role="edge" data-edge-id="guide-libreoffice" data-source="guide" data-target="libreoffice" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="UNO" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 800,408 L 880,408" fill="none" stroke="#365f56" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="assistant-model-review-stroke" data-graph-role="decoration" data-owner="assistant-model" d="M 800,548 L 880,548" fill="none" stroke="#365f56" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.30" stroke-dashoffset="0.68"/>
+  <path id="assistant-model" data-graph-role="edge" data-edge-id="assistant-model" data-source="assistant" data-target="model-runner" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="HTTPS" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 800,548 L 880,548" fill="none" stroke="#365f56" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <g id="node-manager" data-graph-role="node" data-node-id="manager" data-semantic-role="person" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="50,220,220,316">
+  <rect x="50.0" y="220.0" width="170.0" height="96.0" rx="7" fill="#fffdf7" stroke="#356a8a" stroke-width="1.8"/>
+  <path data-graph-role="decoration" d="M 57.277 223.475 H 213.277 Q 218.277 223.475 218.277 229.475 V 310.475" fill="none" stroke="#356a8a" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="PERSON" data-text-max-width="142.0" x="64.0" y="238.0" class="node-type" font-size="10.0">PERSON</text>
+  <text data-text-role="title" data-full-text="Менеджер студии" data-text-max-width="142.0" x="64.0" y="261.0" class="node-title" font-size="15" text-anchor="start">Менеджер студии</text>
+  <text data-text-role="description" data-line="1" data-full-text="ведёт проект" x="64.0" y="280.0" class="node-sub" font-size="11.5" text-anchor="start">ведёт проект</text>
+  </g>
+  <g id="node-ui" data-graph-role="node" data-node-id="ui" data-semantic-role="container" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="pm-toolkit" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="290,220,500,316">
+  <rect x="290.0" y="220.0" width="210.0" height="96.0" rx="7" fill="#fffdf7" stroke="#365f56" stroke-width="1.8"/>
+  <path data-graph-role="decoration" d="M 296.097 221.218 H 492.097 Q 497.097 221.218 497.097 227.218 V 308.218" fill="none" stroke="#365f56" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="CONTAINER" data-text-max-width="182.0" x="304.0" y="238.0" class="node-type" font-size="10.0">CONTAINER</text>
+  <text data-text-role="title" data-full-text="Интерфейс" data-text-max-width="182.0" x="304.0" y="261.0" class="node-title" font-size="15" text-anchor="start">Интерфейс</text>
+  <text data-text-role="description" data-line="1" data-full-text="проект, смета, руководство" x="304.0" y="280.0" class="node-sub" font-size="11.5" text-anchor="start">проект, смета, руководство</text>
+  <text data-text-role="technology" data-full-text="React 19 · Mantine" data-text-max-width="186.0" x="488.0" y="307.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#8a6f43">React 19 · Mantine</text>
+  </g>
+  <g id="node-api" data-graph-role="node" data-node-id="api" data-semantic-role="container" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="pm-toolkit" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="590,220,800,316">
+  <rect x="590.0" y="220.0" width="210.0" height="96.0" rx="7" fill="#fffdf7" stroke="#a44a3f" stroke-width="1.8"/>
+  <path data-graph-role="decoration" d="M 596.461 221.43 H 792.461 Q 797.461 221.43 797.461 227.43 V 308.43" fill="none" stroke="#a44a3f" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="CONTAINER" data-text-max-width="182.0" x="604.0" y="238.0" class="node-type" font-size="10.0">CONTAINER</text>
+  <text data-text-role="title" data-full-text="API приложения" data-text-max-width="182.0" x="604.0" y="261.0" class="node-title" font-size="15" text-anchor="start">API приложения</text>
+  <text data-text-role="description" data-line="1" data-full-text="единый вход по project_id" x="604.0" y="280.0" class="node-sub" font-size="11.5" text-anchor="start">единый вход по project_id</text>
+  <text data-text-role="technology" data-full-text="FastAPI" data-text-max-width="186.0" x="788.0" y="307.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#8a6f43">FastAPI</text>
+  </g>
+  <g id="node-modules" data-graph-role="node" data-node-id="modules" data-semantic-role="container" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="pm-toolkit" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="290,360,500,456">
+  <rect x="290.0" y="360.0" width="210.0" height="96.0" rx="7" fill="#fffdf7" stroke="#356a8a" stroke-width="1.8"/>
+  <path data-graph-role="decoration" d="M 296.61 363.303 H 492.61 Q 497.61 363.303 497.61 369.303 V 450.303" fill="none" stroke="#356a8a" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="CONTAINER" data-text-max-width="182.0" x="304.0" y="378.0" class="node-type" font-size="10.0">CONTAINER</text>
+  <text data-text-role="title" data-full-text="Модули проекта" data-text-max-width="182.0" x="304.0" y="401.0" class="node-title" font-size="15" text-anchor="start">Модули проекта</text>
+  <text data-text-role="description" data-line="1" data-full-text="материалы · требования · смета" x="304.0" y="416.0" class="node-sub" font-size="11.5" text-anchor="start">материалы ·</text>
+  <text data-text-role="description" data-line="2" data-full-text="материалы · требования · смета" x="304.0" y="430.0" class="node-sub" font-size="11.5" text-anchor="start">требования · смета</text>
+  <text data-text-role="technology" data-full-text="Python 3.12" data-text-max-width="186.0" x="488.0" y="447.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#8a6f43">Python 3.12</text>
+  </g>
+  <g id="node-guide" data-graph-role="node" data-node-id="guide" data-semantic-role="container" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="pm-toolkit" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="590,360,800,456">
+  <rect x="590.0" y="360.0" width="210.0" height="96.0" rx="7" fill="#fffdf7" stroke="#c06b35" stroke-width="1.8"/>
+  <path data-graph-role="decoration" d="M 598.083 362.309 H 794.083 Q 799.083 362.309 799.083 368.309 V 449.309" fill="none" stroke="#c06b35" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="CONTAINER" data-text-max-width="182.0" x="604.0" y="378.0" class="node-type" font-size="10.0">CONTAINER</text>
+  <text data-text-role="title" data-full-text="Сборка руководства" data-text-max-width="182.0" x="604.0" y="401.0" class="node-title" font-size="15" text-anchor="start">Сборка руководства</text>
+  <text data-text-role="description" data-line="1" data-full-text="главы → DOCX и PDF" x="604.0" y="420.0" class="node-sub" font-size="11.5" text-anchor="start">главы → DOCX и PDF</text>
+  <text data-text-role="technology" data-full-text="python-docx" data-text-max-width="186.0" x="788.0" y="447.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#8a6f43">python-docx</text>
+  </g>
+  <g id="node-store" data-graph-role="node" data-node-id="store" data-semantic-role="container" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="pm-toolkit" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="290,500,500,596">
+  <rect x="290.0" y="500.0" width="210.0" height="96.0" rx="7" fill="#fffdf7" stroke="#356a8a" stroke-width="1.8"/>
+  <path data-graph-role="decoration" d="M 297.56 501.34 H 493.56 Q 498.56 501.34 498.56 507.34 V 588.34" fill="none" stroke="#356a8a" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="CONTAINER" data-text-max-width="182.0" x="304.0" y="518.0" class="node-type" font-size="10.0">CONTAINER</text>
+  <text data-text-role="title" data-full-text="Данные проекта" data-text-max-width="182.0" x="304.0" y="541.0" class="node-title" font-size="15" text-anchor="start">Данные проекта</text>
+  <text data-text-role="description" data-line="1" data-full-text="редакции, оригиналы, выпуски" x="304.0" y="560.0" class="node-sub" font-size="11.5" text-anchor="start">редакции, оригиналы, выпуски</text>
+  <text data-text-role="technology" data-full-text="SQLite + файлы" data-text-max-width="186.0" x="488.0" y="587.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#8a6f43">SQLite + файлы</text>
+  </g>
+  <g id="node-assistant" data-graph-role="node" data-node-id="assistant" data-semantic-role="container" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="pm-toolkit" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="590,500,800,596">
+  <rect x="590.0" y="500.0" width="210.0" height="96.0" rx="7" fill="#fffdf7" stroke="#c06b35" stroke-width="1.8"/>
+  <path data-graph-role="decoration" d="M 597.418 501.472 H 793.418 Q 798.418 501.472 798.418 507.472 V 588.472" fill="none" stroke="#c06b35" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="CONTAINER" data-text-max-width="182.0" x="604.0" y="518.0" class="node-type" font-size="10.0">CONTAINER</text>
+  <text data-text-role="title" data-full-text="Помощник по тексту" data-text-max-width="182.0" x="604.0" y="541.0" class="node-title" font-size="15" text-anchor="start">Помощник по тексту</text>
+  <text data-text-role="description" data-line="1" data-full-text="черновик главы по кнопке" x="604.0" y="560.0" class="node-sub" font-size="11.5" text-anchor="start">черновик главы по кнопке</text>
+  <text data-text-role="technology" data-full-text="журнал попыток" data-text-max-width="186.0" x="788.0" y="587.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#8a6f43">журнал попыток</text>
+  </g>
+  <g id="node-libreoffice" data-graph-role="node" data-node-id="libreoffice" data-semantic-role="external_system" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="880,360,1050,456">
+  <rect x="880.0" y="360.0" width="170.0" height="96.0" rx="7" fill="#fffdf7" stroke="#7a5c99" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <path data-graph-role="decoration" d="M 885.571 362.901 H 1041.571 Q 1046.571 362.901 1046.571 368.901 V 449.901" fill="none" stroke="#7a5c99" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="EXTERNAL SYSTEM" data-text-max-width="142.0" x="894.0" y="378.0" class="node-type" font-size="10.0">EXTERNAL SYSTEM</text>
+  <text data-text-role="title" data-full-text="LibreOffice" data-text-max-width="142.0" x="894.0" y="401.0" class="node-title" font-size="15" text-anchor="start">LibreOffice</text>
+  <text data-text-role="description" data-line="1" data-full-text="поля и PDF" x="894.0" y="420.0" class="node-sub" font-size="11.5" text-anchor="start">поля и PDF</text>
+  </g>
+  <g id="node-model-runner" data-graph-role="node" data-node-id="model-runner" data-semantic-role="external_system" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="880,500,1050,596">
+  <rect x="880.0" y="500.0" width="170.0" height="96.0" rx="7" fill="#fffdf7" stroke="#7a5c99" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <path data-graph-role="decoration" d="M 887.537 503.378 H 1043.537 Q 1048.537 503.378 1048.537 509.378 V 590.378" fill="none" stroke="#7a5c99" stroke-width="0.8" opacity="0.42"/>
+  <text data-text-role="type" data-full-text="EXTERNAL SYSTEM" data-text-max-width="142.0" x="894.0" y="518.0" class="node-type" font-size="10.0">EXTERNAL SYSTEM</text>
+  <text data-text-role="title" data-full-text="Исполнитель модели" data-text-max-width="142.0" x="894.0" y="541.0" class="node-title" font-size="12.86" text-anchor="start">Исполнитель модели</text>
+  <text data-text-role="description" data-line="1" data-full-text="серверный HTTP-вызов" x="894.0" y="560.0" class="node-sub" font-size="11.5" text-anchor="start">серверный HTTP-вызов</text>
+  </g>
+  <g id="manager-ui-label" data-graph-role="label" data-owner="manager-ui" data-graph-bounds="233.66,231,276.34,263">
+  <rect x="233.66" y="231.0" width="42.68" height="32" rx="7" fill="#f7f2e8" opacity="0.94"/>
+  <text x="255.0" y="246.0" text-anchor="middle" class="arrow-label" font-size="11.5">вход</text>
+  <text x="255.0" y="258.0" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8a6f43">[HTTPS]</text>
+  </g>
+  <g id="ui-api-label" data-graph-role="label" data-owner="ui-api" data-graph-bounds="505.86,240,568.55,272">
+  <rect x="505.86" y="240.0" width="62.69" height="32" rx="7" fill="#f7f2e8" opacity="0.94"/>
+  <text x="537.2" y="255.0" text-anchor="middle" class="arrow-label" font-size="11.5">запросы</text>
+  <text x="537.2" y="267.0" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8a6f43">[HTTP]</text>
+  </g>
+  <g id="api-modules-label" data-graph-role="label" data-owner="api-modules" data-graph-bounds="471.93,323,521.27,355">
+  <rect x="471.93" y="323.0" width="49.35" height="32" rx="7" fill="#f7f2e8" opacity="0.94"/>
+  <text x="496.6" y="338.0" text-anchor="middle" class="arrow-label" font-size="11.5">вызов</text>
+  <text x="496.6" y="350.0" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8a6f43">[HTTP]</text>
+  </g>
+  <g id="api-guide-label" data-graph-role="label" data-owner="api-guide" data-graph-bounds="632.27,318,688.29,350">
+  <rect x="632.27" y="318.0" width="56.02" height="32" rx="7" fill="#f7f2e8" opacity="0.94"/>
+  <text x="660.28" y="333.0" text-anchor="middle" class="arrow-label" font-size="11.5">сборка</text>
+  <text x="660.28" y="345.0" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8a6f43">[internal]</text>
+  </g>
+  <g id="modules-store-label" data-graph-role="label" data-owner="modules-store" data-graph-bounds="336.11,458,392.13,490">
+  <rect x="336.11" y="458.0" width="56.02" height="32" rx="7" fill="#f7f2e8" opacity="0.94"/>
+  <text x="364.12" y="473.0" text-anchor="middle" class="arrow-label" font-size="11.5">данные</text>
+  <text x="364.12" y="485.0" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8a6f43">[SQL]</text>
+  </g>
+  <g id="guide-libreoffice-label" data-graph-role="label" data-owner="guide-libreoffice" data-graph-bounds="811.99,371,868.01,403">
+  <rect x="811.99" y="371.0" width="56.02" height="32" rx="7" fill="#f7f2e8" opacity="0.94"/>
+  <text x="840.0" y="386.0" text-anchor="middle" class="arrow-label" font-size="11.5">выпуск</text>
+  <text x="840.0" y="398.0" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8a6f43">[UNO]</text>
+  </g>
+  <g id="assistant-model-label" data-graph-role="label" data-owner="assistant-model" data-graph-bounds="811.99,511,868.01,543">
+  <rect x="811.99" y="511.0" width="56.02" height="32" rx="7" fill="#f7f2e8" opacity="0.94"/>
+  <text x="840.0" y="526.0" text-anchor="middle" class="arrow-label" font-size="11.5">модель</text>
+  <text x="840.0" y="538.0" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8a6f43">[HTTPS]</text>
+  </g>
+  <g id="legend" data-graph-role="legend">
+    <rect id="legend-zone" data-graph-role="reserved" data-reserved-kind="legend" x="38" y="676" width="324.32" height="46" rx="10" fill="none" stroke="none"/>
+    <line data-graph-role="decoration" x1="48.0" y1="690.0" x2="78.0" y2="690.0" stroke="#365f56" stroke-width="2.0" marker-end="url(#arrowA)"/>
+    <text data-graph-role="decoration" x="88.0" y="694.0" class="legend">вызов</text>
+    <line data-graph-role="decoration" x1="150.8" y1="690.0" x2="180.8" y2="690.0" stroke="#a44a3f" stroke-width="2.0" marker-end="url(#arrowB)"/>
+    <text data-graph-role="decoration" x="190.8" y="694.0" class="legend">запись</text>
+    <line data-graph-role="decoration" x1="260.56" y1="690.0" x2="290.56" y2="690.0" stroke="#356a8a" stroke-width="2.0" marker-end="url(#arrowC)"/>
+    <text data-graph-role="decoration" x="300.56" y="694.0" class="legend">чтение</text>
+  </g>
+  <g id="footer" data-graph-role="reserved" data-graph-bounds="48,733,566,749">
+  <text x="48.0" y="745.0" class="footnote">Пилот · fireworks-tech-graph · стиль 9 C4 Review Canvas · схема к ADR-0001</text>
+  </g>
+</svg>

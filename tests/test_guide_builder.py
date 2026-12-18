@@ -122,6 +122,17 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(release.read('word/styles.xml'), template.read('word/styles.xml'))
         self.assertEqual(self.verify().returncode, 0)
 
+    def test_nested_figure_path_is_embedded_and_verified(self):
+        diagrams = self.screens / 'diagrams'
+        diagrams.mkdir()
+        (diagrams / 'pm-toolkit-c4.png').write_bytes(PNG)
+        self.manifest['content'] = [{'h1': 'Раздел'},
+                                    {'figure': {'file': 'diagrams/pm-toolkit-c4.png',
+                                                'caption': 'Схема контура'}},
+                                    {'xref': [1]}]
+        self.save_manifest(); self.build(); self.fill_test_toc()
+        self.assertEqual(inspect_docx(self.output, self.manifest, self.screens), [])
+
     def test_wrong_ref_target_and_caption_target_rejected(self):
         self.manifest['content'].insert(3, {'figure': {'file': 'image.png', 'caption': 'Второй экран'}})
         self.save_manifest(); self.build(); self.fill_test_toc()
@@ -220,6 +231,19 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(result['sha256']['guide.docx'], digest(result['docx']))
         with self.assertRaises(FileExistsError):
             release_workspace(self.content, destination)
+
+    @unittest.skipUnless(Path('C:/Program Files/LibreOffice/program/python.exe').exists(),
+                         'нужен LibreOffice')
+    def test_workspace_stages_nested_diagram(self):
+        diagrams = self.screens / 'diagrams'
+        diagrams.mkdir()
+        (diagrams / 'pm-toolkit-c4.png').write_bytes(PNG)
+        self.manifest['content'].insert(2, {'figure': {'file': 'diagrams/pm-toolkit-c4.png',
+                                                      'caption': 'Схема контура'}})
+        self.save_manifest()
+        destination = self.root / 'revision-nested'
+        result = release_workspace(self.content, destination, screens=self.screens)
+        self.assertEqual(inspect_docx(result['docx'], self.manifest, destination / 'screens'), [])
 
     def test_workspace_missing_image_does_not_publish(self):
         destination = self.root / 'revision-2'
