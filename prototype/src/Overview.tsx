@@ -16,8 +16,9 @@ export function Overview({ p, go }: Props) {
     </section>
     <div className="overview-grid">
       <section>
-        <Group justify="space-between"><h2>Материалы · {p.sources.length}</h2><Button variant="subtle" onClick={() => go('Документы')}>Все материалы</Button></Group>
+        <h2>Материалы · {p.sources.length}</h2>
         {material ? <><b>{material.title}</b><p className="overview-excerpt">{material.text || material.fileName || 'Файл добавлен в проект'}</p></> : <p>Материалы ещё не добавлены.</p>}
+        <Button variant="subtle" onClick={() => go('Документы')}>Все материалы</Button>
       </section>
       <section>
         <h2>Требует внимания</h2>

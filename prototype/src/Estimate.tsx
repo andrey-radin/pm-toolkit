@@ -113,7 +113,7 @@ export function Estimate({ p, change }: Props) {
     </details>}
     <small>Работ в расчёте — {rows.length}. Введите исходные часы. Ответ исполнителя меняет план после принятия.</small>
     <div className="sheet estimate-rows"><table aria-label="Работы сметы">
-      <thead><tr>{['Вкл.', 'Страница / этап', 'Функция', 'Дизайн, ч', 'Разработка, ч', 'План, ч', 'К оплате, ч', 'Сумма', 'Порядок'].map(h => <th key={h}>{h}</th>)}</tr></thead>
+      <thead><tr>{['Вкл.', 'Страница / этап', 'Функция', 'Дизайн, ч', 'Разработка, ч', 'План, ч', 'К оплате, ч', 'Сумма', 'Порядок'].map(h => <th key={h} className={['Дизайн, ч', 'Разработка, ч', 'План, ч', 'К оплате, ч', 'Сумма'].includes(h) ? 'num' : undefined}>{h}</th>)}</tr></thead>
       <tbody>{draft.map((r, i) => {
         const edit = (patch: Partial<Row>) => change({ rows: draft.map(a => a.id === r.id ? { ...a, ...patch } : a) });
         const incomplete = !r.page.trim() || !r.feature.trim();
@@ -129,11 +129,11 @@ export function Estimate({ p, change }: Props) {
                 <small>{r.sourceTitle || 'Без источника'}{r.independent ? ' · отдельная задача' : ''}{incomplete ? ' · заполните поля' : ''}</small>
               </button>
             </td>
-            <td data-label="Дизайн, ч">{r.design}</td>
-            <td data-label="Разработка, ч">{r.dev}</td>
-            <td data-label="План, ч">{r.included ? plan : '—'}</td>
-            <td data-label="К оплате, ч">{r.included ? payable : '—'}</td>
-            <td data-label="Сумма">{r.included ? rub(cost(payable, p.rate)) : '—'}</td>
+            <td data-label="Дизайн, ч" className="num">{r.design}</td>
+            <td data-label="Разработка, ч" className="num">{r.dev}</td>
+            <td data-label="План, ч" className="num">{r.included ? plan : '—'}</td>
+            <td data-label="К оплате, ч" className="num">{r.included ? payable : '—'}</td>
+            <td data-label="Сумма" className="num">{r.included ? rub(cost(payable, p.rate)) : '—'}</td>
             <td data-label="Порядок">
               <Button size="compact-sm" variant="subtle" aria-label={`${open ? 'Свернуть' : 'Изменить'} строку ${i + 1}`} onClick={() => toggle(r.id)}>
                 {open ? 'Свернуть' : 'Изменить'}

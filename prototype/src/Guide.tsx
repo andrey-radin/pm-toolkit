@@ -367,7 +367,7 @@ export function Guide({ p, change, go, screen }: Props & { screen: string }) {
         </Button>
       </div>
       <div className="split">
-        <Stack>
+        <Stack className="guide-toc">
           <article>
             <h2>Оглавление проекта</h2>
             {p.chapters.map((c, i) => (
