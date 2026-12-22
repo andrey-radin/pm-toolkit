@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 import subprocess
 import sys
@@ -58,6 +60,18 @@ class GuideReleaseTests(unittest.TestCase):
             self.releases.build(self.project["id"], 999)
         with self.assertRaises(FileNotFound):
             self.releases.file(self.project["id"], "../../private", "pdf")
+
+    def test_legacy_bad_chapter_is_a_clean_error(self):
+        with closing(sqlite3.connect(self.store.database_path)) as connection:
+            state = json.loads(connection.execute("SELECT state_json FROM projects").fetchone()[0])
+            state["chapters"] = [{"name": "Глава", "role": "Редактор", "text": 5}]
+            connection.execute(
+                "UPDATE projects SET state_json = ?", (json.dumps(state, ensure_ascii=False),)
+            )
+            connection.commit()
+
+        with self.assertRaisesRegex(ValueError, "Глава содержит неверные поля"):
+            self.releases.build(self.project["id"], self.project["revision"])
 
     def test_success_without_pdf_is_not_a_release(self):
         def incomplete(command, **kwargs):

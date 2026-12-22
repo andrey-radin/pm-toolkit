@@ -7,6 +7,7 @@ import sqlite3
 import stat
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import closing
 from pathlib import Path
@@ -14,6 +15,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+import pm_toolkit.file_storage as file_storage_module
 import pm_toolkit.store as store_module
 from pm_toolkit.schemas import ProjectState
 from pm_toolkit.store import (
@@ -43,28 +45,27 @@ class StoreReleaseTests(unittest.TestCase):
             rows = connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
             return {row[0] for row in rows}
 
-    def test_migrate_from_zero_creates_version_one(self) -> None:
+    def test_migrate_from_zero_creates_current_schema(self) -> None:
         with closing(sqlite3.connect(self.db)):
             pass
         self.assertEqual(self.user_version(), 0)
 
         WorkspaceStore(self.db, self.files)
 
-        self.assertEqual(self.user_version(), 1)
+        self.assertEqual(self.user_version(), store_module.SCHEMA_VERSION)
         self.assertTrue(
             {"projects", "project_revisions", "project_files", "model_attempts"}
             <= self.table_names()
         )
 
-    def test_version_one_does_not_reapply_initial_migration(self) -> None:
+    def test_existing_version_does_not_reapply_initial_migration(self) -> None:
         WorkspaceStore(self.db, self.files)
         with patch.dict(
             store_module._MIGRATIONS,
             {1: Mock(side_effect=AssertionError("шаг 1 не должен повторяться"))},
-            clear=True,
         ):
             WorkspaceStore(self.db, self.files)
-        self.assertEqual(self.user_version(), 1)
+        self.assertEqual(self.user_version(), store_module.SCHEMA_VERSION)
 
     def test_reinitialization_preserves_data(self) -> None:
         store = WorkspaceStore(self.db, self.files)
@@ -73,7 +74,7 @@ class StoreReleaseTests(unittest.TestCase):
         reopened = WorkspaceStore(self.db, self.files)
 
         self.assertEqual(reopened.get_project(project["id"])["name"], "Маяк")
-        self.assertEqual(self.user_version(), 1)
+        self.assertEqual(self.user_version(), store_module.SCHEMA_VERSION)
 
     def test_failed_migration_rolls_back_schema_and_version(self) -> None:
         def failing_step(connection: sqlite3.Connection) -> None:
@@ -125,8 +126,8 @@ class StoreReleaseTests(unittest.TestCase):
     def test_private_modes_requested_for_files_and_directories(self) -> None:
         store = WorkspaceStore(self.db, self.files)
         with (
-            patch.object(store_module, "POSIX_PERMISSIONS", True),
-            patch.object(store_module.os, "chmod") as chmod,
+            patch.object(file_storage_module, "POSIX_PERMISSIONS", True),
+            patch.object(file_storage_module.os, "chmod") as chmod,
         ):
             project = store.create_project(
                 ProjectState(name="Права"),
@@ -142,8 +143,8 @@ class StoreReleaseTests(unittest.TestCase):
     def test_private_modes_are_best_effort_when_mount_rejects_chmod(self) -> None:
         # Тома Docker и bind-mount могут не поддерживать смену прав: запуск не должен падать.
         with (
-            patch.object(store_module, "POSIX_PERMISSIONS", True),
-            patch.object(store_module.os, "chmod", side_effect=PermissionError(1, "Operation not permitted")),
+            patch.object(file_storage_module, "POSIX_PERMISSIONS", True),
+            patch.object(file_storage_module.os, "chmod", side_effect=PermissionError(1, "Operation not permitted")),
         ):
             store = WorkspaceStore(self.db, self.files)
             project = store.create_project(
@@ -172,7 +173,7 @@ class StoreReleaseTests(unittest.TestCase):
 
     def test_failed_write_removes_empty_project_directory(self) -> None:
         store = WorkspaceStore(self.db, self.files)
-        with patch.object(store_module.os, "replace", side_effect=OSError("нет места")):
+        with patch.object(file_storage_module.os, "replace", side_effect=OSError("нет места")):
             with self.assertRaises(OSError):
                 store.create_project(
                     ProjectState(name="Сбой"),
@@ -205,6 +206,47 @@ class StoreReleaseTests(unittest.TestCase):
             )
 
         self.assertEqual(list(self.files.iterdir()), [])
+
+    def test_cost_is_migrated_to_integer_micros(self) -> None:
+        with patch.object(store_module, "SCHEMA_VERSION", 1):
+            store = WorkspaceStore(self.db, self.files)
+        project = store.create_project(ProjectState(name="Старая схема"))
+        with closing(sqlite3.connect(self.db)) as connection:
+            connection.execute(
+                """INSERT INTO model_attempts
+                   (id, project_id, provider, model, prompt_version, status, started_at,
+                    cost_amount, currency, cost_complete)
+                   VALUES ('legacy', ?, 'test', 'fixture', 'v1', 'success',
+                           '2026-12-21T10:00:00+00:00', 12.5, 'RUB', 1)""",
+                (project["id"],),
+            )
+            connection.commit()
+
+        reopened = WorkspaceStore(self.db, self.files)
+
+        self.assertAlmostEqual(reopened.get_model_attempt("legacy")["cost_amount"], 12.5)
+        with closing(sqlite3.connect(self.db)) as connection:
+            self.assertEqual(
+                connection.execute("SELECT cost_micros FROM model_attempts").fetchone()[0],
+                12_500_000,
+            )
+
+    def test_orphan_attachment_is_collected_only_when_stale(self) -> None:
+        store = WorkspaceStore(self.db, self.files)
+        project = store.create_project(
+            ProjectState(name="Файлы"), [Attachment("brief.txt", "text/plain", b"data")]
+        )
+        orphan = self.files / project["id"] / f"{'0' * 32}.blob"
+        orphan.write_bytes(b"orphan")
+
+        self.assertEqual(store.collect_orphan_files(min_age_seconds=3600), 0)
+
+        old = time.time() - 7200
+        os.utime(orphan, (old, old))
+        self.assertEqual(store.collect_orphan_files(min_age_seconds=3600), 1)
+        self.assertFalse(orphan.exists())
+        stored = store.get_file(project["id"], project["sources"][0]["fileId"])
+        self.assertTrue(stored.path.is_file())
 
 
 if __name__ == "__main__":

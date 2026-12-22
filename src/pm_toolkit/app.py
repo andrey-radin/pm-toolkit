@@ -14,7 +14,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, AsyncIterator
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, status
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile, status
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -23,12 +23,17 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .schemas import (
     CreateSourceRequest,
+    GuideRelease,
+    ModelAttempt,
     ModelAttemptFinish,
     ModelAttemptStart,
+    ModelAttemptStarted,
     ModelRunRequest,
+    ModelRunResult,
     ProjectState,
     ProjectSummary,
     RestoreRevisionRequest,
+    RevisionInfo,
     SaveProjectRequest,
 )
 from .store import (
@@ -36,6 +41,7 @@ from .store import (
     MAX_UPLOADS_PER_REQUEST,
     MAX_UPLOAD_BYTES,
     Attachment,
+    AttemptNotFound,
     FileIntegrityError,
     FileNotFound,
     ProjectNotFound,
@@ -140,6 +146,12 @@ def _default_store() -> WorkspaceStore:
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     if app.state.workspace_store is None:
         app.state.workspace_store = _default_store()
+    try:
+        removed = await asyncio.to_thread(app.state.workspace_store.collect_orphan_files)
+        if removed:
+            logging.getLogger(__name__).info("workspace.orphans_removed", extra={"count": removed})
+    except Exception:
+        logging.getLogger(__name__).warning("workspace.orphan_cleanup_failed", exc_info=True)
     yield
 
 
@@ -224,25 +236,20 @@ def create_app(store: WorkspaceStore | None = None, *, serve_ui: bool = True) ->
         return response
 
     @app.get("/api/health")
-    def health() -> dict[str, bool]:
-        return {"ok": True}
+    def health(workspace: StoreDep) -> dict[str, bool]:
+        """Готовность сервера: база и каталог вложений должны быть доступны."""
+        return {"ok": workspace.ping()}
 
     @app.get("/api/projects", response_model=list[ProjectState] | list[ProjectSummary])
-    def list_projects(workspace: StoreDep, summary: bool = False) -> list[dict[str, object]]:
-        projects = workspace.list_projects()
-        if not summary:
-            return projects
-        return [
-            {
-                "id": project.get("id", ""),
-                "name": project.get("name", ""),
-                "revision": project.get("revision", 0),
-                "questions": len(project.get("questions", [])),
-                "sources": len(project.get("sources", [])),
-                "updatedAt": project.get("updatedAt", ""),
-            }
-            for project in projects
-        ]
+    def list_projects(
+        workspace: StoreDep,
+        summary: bool = False,
+        limit: Annotated[int | None, Query(ge=1, le=1000)] = None,
+        offset: Annotated[int, Query(ge=0)] = 0,
+    ) -> list[dict[str, object]]:
+        if summary:
+            return workspace.list_project_summaries(limit, offset)
+        return workspace.list_projects(limit, offset)
 
     @app.post("/api/projects", response_model=ProjectState, status_code=status.HTTP_201_CREATED)
     async def create_project(
@@ -351,7 +358,7 @@ def create_app(store: WorkspaceStore | None = None, *, serve_ui: bool = True) ->
             headers={"X-Content-Type-Options": "nosniff"},
         )
 
-    @app.get("/api/projects/{project_id}/history")
+    @app.get("/api/projects/{project_id}/history", response_model=list[RevisionInfo])
     def project_history(
         project_id: str,
         workspace: StoreDep,
@@ -386,7 +393,8 @@ def create_app(store: WorkspaceStore | None = None, *, serve_ui: bool = True) ->
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    @app.post("/api/projects/{project_id}/model-attempts", status_code=status.HTTP_201_CREATED)
+    @app.post("/api/projects/{project_id}/model-attempts", status_code=status.HTTP_201_CREATED,
+              response_model=ModelAttemptStarted)
     def begin_model_attempt(
         project_id: str,
         payload: ModelAttemptStart,
@@ -404,14 +412,14 @@ def create_app(store: WorkspaceStore | None = None, *, serve_ui: bool = True) ->
             raise _not_found(exc) from exc
         return {"attempt_id": attempt_id}
 
-    @app.get("/api/projects/{project_id}/model-attempts")
+    @app.get("/api/projects/{project_id}/model-attempts", response_model=list[ModelAttempt])
     def model_attempt_history(project_id: str, workspace: StoreDep) -> list[dict]:
         try:
             return workspace.list_model_attempts(project_id)
         except ProjectNotFound as exc:
             raise _not_found(exc) from exc
 
-    @app.post("/api/projects/{project_id}/model-attempts/{attempt_id}/finish")
+    @app.post("/api/projects/{project_id}/model-attempts/{attempt_id}/finish", response_model=ModelAttempt)
     def end_model_attempt(
         project_id: str,
         attempt_id: str,
@@ -437,6 +445,8 @@ def create_app(store: WorkspaceStore | None = None, *, serve_ui: bool = True) ->
                 cost_complete=payload.cost_complete,
                 error_code=payload.error_code,
             )
+        except AttemptNotFound as exc:
+            raise HTTPException(status_code=404, detail="Попытка не найдена") from exc
         except ProjectNotFound as exc:
             raise _not_found(exc) from exc
         except ValueError as exc:
@@ -446,10 +456,10 @@ def create_app(store: WorkspaceStore | None = None, *, serve_ui: bool = True) ->
     def model_status() -> dict:
         return configuration_status()
 
-    @app.post("/api/projects/{project_id}/model-runs")
+    @app.post("/api/projects/{project_id}/model-runs", response_model=ModelRunResult)
     async def model_run(project_id: str, payload: ModelRunRequest, workspace: StoreDep) -> dict:
         try:
-            workspace.get_project(project_id)
+            await asyncio.to_thread(workspace.get_project, project_id)
             result = await run_model(workspace, project_id, task=payload.task,
                                      text=payload.text, task_id=payload.task_id)
             return asdict(result)
@@ -462,14 +472,14 @@ def create_app(store: WorkspaceStore | None = None, *, serve_ui: bool = True) ->
         except ModelRunnerError as exc:
             raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-    @app.get("/api/projects/{project_id}/guide-releases")
+    @app.get("/api/projects/{project_id}/guide-releases", response_model=list[GuideRelease])
     def guide_releases(project_id: str, workspace: StoreDep) -> list[dict]:
         try:
             return GuideReleases(workspace).list(project_id)
         except ProjectNotFound as exc:
             raise _not_found(exc) from exc
 
-    @app.post("/api/projects/{project_id}/guide-releases", status_code=201)
+    @app.post("/api/projects/{project_id}/guide-releases", status_code=201, response_model=GuideRelease)
     def build_guide_release(project_id: str, payload: RestoreRevisionRequest, workspace: StoreDep) -> dict:
         try:
             return GuideReleases(workspace).build(project_id, payload.expected_revision)

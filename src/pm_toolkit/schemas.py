@@ -1,6 +1,6 @@
 # <anchor7 module="pm_toolkit.schemas" layer="contract" domain="workspace" classifiers="LAYER-CONTRACT, DOMAIN-WORKSPACE" summary="Проверяет входные данные проектов, исходников, встреч и попыток по ограниченному контракту API.">
-#   <invariant id="INV-FOUNDATION-SCHEMA-001" requirement="REQ-FOUNDATION-001" checks="EXP-FOUNDATION-001,EXP-TIMESTAMP-001" accepts="utc_now,SourceState,ProjectState,CreateSourceRequest,SaveProjectRequest,RestoreRevisionRequest,ProjectSummary" proof="log" logs="workspace.invalid_timestamp">EXP-FOUNDATION-001 некорректные имена и отметки времени не принимаются как изменения проекта</invariant>
-#   <invariant id="INV-MODEL-SCHEMA-001" requirement="REQ-MODEL-LOG-001" checks="EXP-MODEL-LOG-001,EXP-PROMPT-001" accepts="ModelAttemptStart,ModelAttemptFinish,ModelRunRequest" proof="log" logs="model.attempt_validated">EXP-MODEL-LOG-001 запрос начала попытки содержит версию задания, завершение содержит результат</invariant>
+#   <invariant id="INV-FOUNDATION-SCHEMA-001" requirement="REQ-FOUNDATION-001" checks="EXP-FOUNDATION-001,EXP-TIMESTAMP-001" accepts="utc_now,SourceState,ProjectState,CreateSourceRequest,SaveProjectRequest,RestoreRevisionRequest,ProjectSummary,Chapter,GuideRelease,GuideReleaseFile,RevisionInfo" proof="log" logs="workspace.invalid_timestamp">EXP-FOUNDATION-001 некорректные имена и отметки времени не принимаются как изменения проекта</invariant>
+#   <invariant id="INV-MODEL-SCHEMA-001" requirement="REQ-MODEL-LOG-001" checks="EXP-MODEL-LOG-001,EXP-PROMPT-001" accepts="ModelAttemptStart,ModelAttemptFinish,ModelRunRequest,ModelAttempt,ModelAttemptStarted,ModelRunResult,ModelRunUsage" proof="log" logs="model.attempt_validated">EXP-MODEL-LOG-001 запрос начала попытки содержит версию задания, завершение содержит результат</invariant>
 #   <invariant id="INV-SCOPE-SCHEMA-001" requirement="REQ-SCOPE-001" checks="EXP-SCOPE-001" accepts="ScopeDecision,ProjectState" proof="manual">EXP-SCOPE-001 решения ссылаются на включённые работы согласованной редакции</invariant>
 #   <invariant id="INV-CHOICE-001" requirement="REQ-CHOICE-001" checks="EXP-CHOICE-001" accepts="ClientChoice,DecisionCard,ProjectState" proof="manual">EXP-CHOICE-001 ответ и основание обязательны для выбора, рекомендация хранится отдельно</invariant>
 #   <invariant id="INV-CODE-EVIDENCE-001" requirement="REQ-CODE-EVIDENCE-001" checks="EXP-CODE-EVIDENCE-001" accepts="CodeEvidence,ProjectState" proof="manual">EXP-CODE-EVIDENCE-001 ссылка на основание включает версию, файл, строки и статус проверки</invariant>
@@ -74,6 +74,19 @@ class SourceState(BaseModel):
 
 
 WeeklyHours = Annotated[float, Field(ge=0, le=120, allow_inf_nan=False)]
+
+
+class Chapter(BaseModel):
+    """Глава руководства: адресат задаётся ролью, состав собирается вручную."""
+
+    model_config = ConfigDict(populate_by_name=True, extra="forbid")
+
+    name: str = Field(default="", max_length=200)
+    role: str = Field(default="", max_length=120)
+    text: str = Field(default="", max_length=2_000_000)
+    screen: str = Field(default="", max_length=200)
+    shot: str = Field(default="", max_length=200)
+    pending: bool = False
 
 
 class ScopeDecision(BaseModel):
@@ -264,7 +277,7 @@ class ProjectState(BaseModel):
     offer_settings: dict[str, str | float | list[WeeklyHours | None]] = Field(
         default_factory=dict, alias="offerSettings"
     )
-    chapters: list[dict[str, Any]] = Field(default_factory=list, max_length=2000)
+    chapters: list[Chapter] = Field(default_factory=list, max_length=2000)
     mode: str = Field(default="Код", max_length=80)
     repo: str = Field(default="", max_length=2000)
     base: str = Field(default="", max_length=200)
@@ -427,4 +440,67 @@ class ModelAttemptFinish(BaseModel):
     currency: str | None = Field(default=None, max_length=12)
     cost_complete: bool = False
     error_code: str | None = Field(default=None, max_length=100)
+
+
+class ModelAttemptStarted(BaseModel):
+    attempt_id: str
+
+
+class ModelAttempt(BaseModel):
+    """Сохранённая попытка обращения к модели для ответов API."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: str
+    project_id: str
+    task_id: str | None = None
+    provider: str
+    model: str
+    prompt_version: str
+    status: str
+    started_at: str
+    finished_at: str | None = None
+    duration_ms: int | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    cost_amount: float | None = None
+    currency: str | None = None
+    cost_complete: bool = False
+    error_code: str | None = None
+
+
+class RevisionInfo(BaseModel):
+    revision: int = Field(ge=1)
+    created_at: str = Field(alias="createdAt")
+
+
+class GuideReleaseFile(BaseModel):
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    size: int = Field(ge=0)
+
+
+class GuideRelease(BaseModel):
+    id: str
+    project_id: str
+    revision: int = Field(ge=1)
+    created_at: str
+    chapters: int = Field(ge=0)
+    files: dict[str, GuideReleaseFile]
+    notes: list[str] = Field(default_factory=list)
+
+
+class ModelRunUsage(BaseModel):
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    cost_amount: float | None = None
+    currency: str | None = None
+
+
+class ModelRunResult(BaseModel):
+    text: str
+    usage: ModelRunUsage
+    provider: str
+    model: str
+    prompt_version: str
+    finish_reason: str | None = None
 

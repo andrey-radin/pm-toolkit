@@ -16,7 +16,7 @@ import sys
 import tempfile
 from uuid import uuid4
 
-from .schemas import utc_now
+from .schemas import Chapter, utc_now
 from .store import FileIntegrityError, FileNotFound, RevisionConflict, WorkspaceStore
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,20 +52,23 @@ class GuideReleases:
         project = self.store.get_project(project_id)
         if project["revision"] != expected_revision:
             raise RevisionConflict
-        chapters = project.get("chapters", [])
-        if not chapters or any(not c.get("name", "").strip() or not c.get("text", "").strip()
-                               or not c.get("role", "").strip() for c in chapters):
+        try:
+            chapters = [Chapter.model_validate(item) for item in project.get("chapters") or []]
+        except ValueError as exc:
+            raise ValueError("Глава содержит неверные поля") from exc
+        if not chapters or any(not chapter.name.strip() or not chapter.text.strip()
+                               or not chapter.role.strip() for chapter in chapters):
             raise ValueError("Заполните названия, роли и содержание всех глав")
-        if any(c.get("pending") for c in chapters):
+        if any(chapter.pending for chapter in chapters):
             raise ValueError("Сначала проверьте главы, отмеченные для пересъёмки")
         runner = Path(__file__).resolve().parent / "guide_builder" / "workspace.py"
         if not runner.is_file():
             raise GuideBuildError("Сборщик руководств не установлен")
         blocks = []
         for chapter in chapters:
-            blocks.append({"h1": {"text": chapter["name"], "page_break": False}})
-            blocks.append({"body": "Роль: " + chapter["role"]})
-            blocks.extend({"body": line} for line in chapter["text"].splitlines() if line.strip())
+            blocks.append({"h1": {"text": chapter.name, "page_break": False}})
+            blocks.append({"body": "Роль: " + chapter.role})
+            blocks.extend({"body": line} for line in chapter.text.splitlines() if line.strip())
         manifest = {"title": project["name"], "content": blocks}
         release_id = uuid4().hex
         directory.mkdir(parents=True, exist_ok=True)

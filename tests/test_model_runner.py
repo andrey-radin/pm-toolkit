@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from pm_toolkit.model_attempts import ATTEMPT_COLUMNS
 from pm_toolkit.model_runner import (
     ModelBudgetError, ModelConfig, ModelConfigurationError, ModelHTTPError,
     ModelResponseError, ModelTimeoutError, configuration_status, run_model,
@@ -78,7 +79,12 @@ class ModelRunnerTests(unittest.IsolatedAsyncioTestCase):
     def attempts(self):
         with closing(sqlite3.connect(self.store.database_path)) as connection:
             connection.row_factory = sqlite3.Row
-            return [dict(row) for row in connection.execute("SELECT * FROM model_attempts ORDER BY rowid")]
+            return [
+                dict(row)
+                for row in connection.execute(
+                    f"SELECT {ATTEMPT_COLUMNS} FROM model_attempts ORDER BY rowid"
+                )
+            ]
 
     async def run_task(self, **changes):
         return await run_model(self.store, self.project_id, task="Выдели вопросы", text="Материал клиента",

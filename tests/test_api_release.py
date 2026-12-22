@@ -60,6 +60,7 @@ class ReleaseApiTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(finished.status_code, 200, finished.text)
         self.assertEqual(finished.json()["cost_amount"], 12.5)
+        self.assertIs(finished.json()["cost_complete"], True)
 
         repeated = await self.client.post(finish, json={"status": "success"})
         self.assertEqual(repeated.status_code, 409, repeated.text)
@@ -175,6 +176,35 @@ class ReleaseApiTests(unittest.IsolatedAsyncioTestCase):
                 }
             ],
         )
+
+    async def test_unknown_model_attempt_is_not_found(self) -> None:
+        project = await self.create_project()
+        response = await self.client.post(
+            f"/api/projects/{project['id']}/model-attempts/{'0' * 32}/finish",
+            json={"status": "success"},
+        )
+        self.assertEqual(response.status_code, 404, response.text)
+        self.assertIn("Попытка", response.json()["detail"])
+
+    async def test_chapter_fields_are_validated(self) -> None:
+        state = {"name": "Главы", "chapters": [{"name": "Вход", "role": "Редактор", "text": 5}]}
+        response = await self.client.post(
+            "/api/projects",
+            data={"state": json.dumps(state, ensure_ascii=False)},
+        )
+        self.assertEqual(response.status_code, 422, response.text)
+
+    async def test_project_list_supports_limits(self) -> None:
+        for name in ("Один", "Два", "Три"):
+            await self.create_project(name)
+        full = (await self.client.get("/api/projects", params={"summary": 1})).json()
+        page = (
+            await self.client.get("/api/projects", params={"summary": 1, "limit": 2, "offset": 1})
+        ).json()
+        self.assertEqual(page, full[1:3])
+        self.assertEqual(len((await self.client.get("/api/projects", params={"limit": 1})).json()), 1)
+        invalid = await self.client.get("/api/projects", params={"limit": 0})
+        self.assertEqual(invalid.status_code, 422)
 
 
 if __name__ == "__main__":

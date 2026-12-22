@@ -483,7 +483,7 @@ class WorkspaceStoreTests(unittest.TestCase):
         record_event(logs, "model.attempt_started", "EXP-ATTEMPT-001", "INV-MODEL-ATTEMPT-001", attempt_id=row["id"])
         record_event(logs, "model.call", "EXP-CALL-001", "INV-MODEL-LEDGER-001", attempt_id=row["id"])
         self.assertEqual(row["cost_complete"], 0)
-        self.assertIsNone(row["cost_amount"])
+        self.assertIsNone(row["cost_micros"])
         if os.environ.get("ANCHOR7_RUN_ID"):
             with evidence(
                 "EXP-MODEL-LOG-001",
