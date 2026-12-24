@@ -54,6 +54,8 @@ actor = "agent:executor"
 signature = "off"      # off | warn | fail; E27 always fails
 max_age = 0            # "24h" fails a stale proof (G08)
 classifiers = "warn"   # off | warn | fail; E32/E33 check record classifiers
+assurance = "fail"
+binding = "fail"
 
 [check]
 mode = "full"

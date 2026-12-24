@@ -2,11 +2,50 @@
 # Each proved expectation must emit evidence in this run.
 
 [tests]
-command = ["python", "scripts/run_tests.py"]
+runner = "unittest"
+args = ["discover", "-s", "tests"]
 timeout = 600
 require_new = true
 reset = false
 stream = true
+manifest = "fail"
 
-# [[proof]]
-# expectation = "EXP-..."
+[[manifest]]
+expectation = "EXP-PACKAGE-001"
+test = "test_workspace.WorkspaceStoreTests.test_package_load"
+
+[[manifest]]
+expectation = "EXP-OFFER-001"
+test = "test_workspace.WorkspaceStoreTests.test_offer_history_survives_edits_and_restore"
+
+[[manifest]]
+expectation = "EXP-CREATE-001"
+test = "test_workspace.WorkspaceStoreTests.test_projects_without_site_or_with_same_site_are_isolated"
+
+[[manifest]]
+expectation = "EXP-FOUNDATION-001"
+test = "test_workspace.WorkspaceStoreTests.test_projects_without_site_or_with_same_site_are_isolated"
+
+[[manifest]]
+expectation = "EXP-ATTEMPT-001"
+test = "test_workspace.WorkspaceStoreTests.test_model_attempt_exists_before_call_and_records_unknown_cost_as_incomplete"
+
+[[manifest]]
+expectation = "EXP-CALL-001"
+test = "test_workspace.WorkspaceStoreTests.test_model_attempt_exists_before_call_and_records_unknown_cost_as_incomplete"
+
+[[manifest]]
+expectation = "EXP-MODEL-LOG-001"
+test = "test_workspace.WorkspaceStoreTests.test_model_attempt_exists_before_call_and_records_unknown_cost_as_incomplete"
+
+[[manifest]]
+expectation = "EXP-RESTORE-001"
+test = "test_workspace.WorkspaceApiTests.test_create_upload_reopen_add_meeting_and_restore"
+
+[[manifest]]
+expectation = "EXP-TIMESTAMP-001"
+test = "test_workspace.WorkspaceApiTests.test_conflicting_update_and_bad_timestamp_do_not_mutate_project"
+
+[[manifest]]
+expectation = "EXP-PROMPT-001"
+test = "test_workspace.WorkspaceApiTests.test_conflicting_update_and_bad_timestamp_do_not_mutate_project"
